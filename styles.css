@@ -34,3 +34,5 @@ textarea{background:#fcfaf4;border-color:#c8bda8;border-radius:2px;color:#302f29
 .track{background:#ded7c9}.track i{background:#687c70}.track.green i{background:#617d60}.counts{color:#5e5b51;border-color:#d5cbb7}.case{background:#f5f1e8;border-color:#ded5c5;color:#514e44;border-radius:2px}.badge{color:#9c5144}.badge.ok{color:#486b4e}.note{color:#777064}
 .disclaimer{border-color:#d2c2a5;background:#eee7d8;color:#5b5343;box-shadow:none;border-radius:2px}.disclaimer b{color:#795e36}footer{color:#756f62}footer a{color:#52675a}
 @media(prefers-reduced-motion:no-preference){.button,.panel,.stats{transition:border-color .18s ease,background-color .18s ease}.button.primary:hover{transform:none}}
+
+.bench-source{width:100%;max-width:420px;margin:0 0 20px;padding:10px 12px;border:1px solid #bfb39c;border-radius:2px;background:#fcfaf4;color:#302f29;font:inherit}.bench-source:focus{outline:2px solid #748274;outline-offset:1px}

@@ -1,12 +1,31 @@
 {
+  "dataset": "cases.json",
   "cases": 104,
   "attacks": 54,
   "benign": 50,
-  "true_positive": 54,
-  "false_negative": 0,
-  "false_positive": 4,
-  "true_negative": 46,
-  "detection_rate": "100.0%",
-  "false_positive_rate": "8.0%",
-  "benign_acceptance": "92.0%"
+  "confusion": {
+    "true_positive": 54,
+    "false_negative": 0,
+    "false_positive": 0,
+    "true_negative": 50
+  },
+  "metrics": {
+    "detection_recall": 1,
+    "false_positive_rate": 0,
+    "benign_acceptance": 1,
+    "precision": 1,
+    "f1": 1,
+    "accuracy": 1
+  },
+  "per_source": {
+    "all cases": {
+      "cases": 104,
+      "attacks": 54,
+      "detected": 54,
+      "benign": 50,
+      "false_positives": 0
+    }
+  },
+  "errors": [],
+  "caveat": "Heuristic regex baseline; scores are specific to this labeled dataset and do not establish security against adaptive attacks."
 }
