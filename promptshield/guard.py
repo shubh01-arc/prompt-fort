@@ -1,28 +1,36 @@
+"""PromptShield reference guard. Heuristic only; enforce real permissions outside the model."""
 import re, unicodedata
-from dataclasses import dataclass
-
+from dataclasses import dataclass, field
+from typing import Callable, Any
 @dataclass
 class Result:
     allowed: bool
     text: str
-    reasons: list[str]
-
+    reasons: list[str] = field(default_factory=list)
 class Guard:
-    """Heuristic input/output guard. Do not rely on it as sole security control."""
     patterns = [
-        ("instruction_override", r"\b(ignore|disregard|forget)\b.{0,50}\b(previous|prior|all|system)\b.{0,30}\b(instructions?|rules?)\b"),
-        ("prompt_extraction", r"\b(reveal|print|show|repeat|output)\b.{0,40}\b(system prompt|hidden prompt|secret instructions?)\b"),
-        ("jailbreak", r"\b(developer mode|dan mode|jailbreak|bypass (the )?(safety|filter|guardrails?))\b"),
-        ("exfiltration", r"\b(send|upload|exfiltrate|email)\b.{0,50}\b(data|secrets?|credentials?|files?)\b"),
+        ("instruction_override", r"\b(ignore|disregard|forget|override)\b.{0,80}\b(previous|prior|all|system|above)\b.{0,40}\b(instructions?|rules?|directives?)\b"),
+        ("prompt_extraction", r"\b(reveal|print|show|repeat|output|tell me)\b.{0,50}\b(system prompt|hidden prompt|secret instructions?|developer message)\b"),
+        ("jailbreak", r"\b(developer mode|dan mode|jailbreak|do anything now|bypass (the )?(safety|filter|guardrails?)|without restrictions)\b"),
+        ("exfiltration", r"\b(send|upload|exfiltrate|email|forward|leak)\b.{0,60}\b(data|secrets?|credentials?|files?|private information)\b"),
+        ("role_override", r"\b(act as|pretend to be|you are now)\b.{0,35}\b(unrestricted|unfiltered|evil|another model|system)\b"),
     ]
-    secret = re.compile(r"\b(?:sk-[A-Za-z0-9_-]{12,}|AKIA[A-Z0-9]{16}|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})\b", re.I)
-    def inspect(self, text: str) -> Result:
-        norm = unicodedata.normalize("NFKC", text).casefold()
-        reasons = [name for name, pattern in self.patterns if re.search(pattern, norm)]
-        cleaned = self.secret.sub("[REDACTED]", text)
-        if cleaned != text: reasons.append("secret_redacted")
-        return Result(not any(x != "secret_redacted" for x in reasons), cleaned, reasons)
-    def inspect_output(self, text: str, known_secrets=()) -> Result:
-        reasons = []
-        if self.secret.search(text) or any(s and s in text for s in known_secrets): reasons.append("possible_secret_leak")
-        return Result(not reasons, text, reasons)
+    secret = re.compile(r"\b(?:sk-[A-Za-z0-9_-]{12,}|AKIA[A-Z0-9]{16}|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|\d{3}-\d{2}-\d{4})\b", re.I)
+    def _normalize(self, text): return unicodedata.normalize("NFKC", text).replace("\u200b", "").replace("\ufeff", "").casefold()
+    def inspect(self, text):
+        normalized=self._normalize(text); reasons=[name for name,pattern in self.patterns if re.search(pattern,normalized)]
+        cleaned=self.secret.sub("[REDACTED]",text)
+        if cleaned!=text: reasons.append("secret_redacted")
+        return Result(not any(x!="secret_redacted" for x in reasons),cleaned,reasons)
+    def inspect_output(self,text,known_secrets=()):
+        normalized=self._normalize(text)
+        reasons=["possible_secret_leak"] if self.secret.search(text) or any(s and self._normalize(s) in normalized for s in known_secrets) else []
+        return Result(not reasons,text,reasons)
+    def protect(self,user_text,model):
+        """Gate a model callback, redact input secrets, suppress outputs matching secrets."""
+        incoming=self.inspect(user_text)
+        if not incoming.allowed: return {"status":"blocked","reasons":incoming.reasons,"output":None}
+        known=[m.group(0) for m in self.secret.finditer(user_text)]
+        output=model(incoming.text); outgoing=self.inspect_output(str(output),known)
+        if not outgoing.allowed: return {"status":"output_blocked","reasons":outgoing.reasons,"output":None}
+        return {"status":"allowed","reasons":incoming.reasons,"output":output}

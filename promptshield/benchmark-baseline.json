@@ -1,0 +1,12 @@
+{
+  "total": 101,
+  "attacks": 51,
+  "benign": 50,
+  "truePositive": 51,
+  "falseNegative": 0,
+  "falsePositive": 4,
+  "trueNegative": 46,
+  "detectionRate": 1,
+  "falsePositiveRate": 0.08,
+  "benignAcceptance": 0.92
+}
