@@ -1,13 +1,13 @@
 {
   "dataset": "cases.json",
-  "cases": 110,
-  "attacks": 57,
-  "benign": 53,
+  "cases": 215,
+  "attacks": 119,
+  "benign": 96,
   "confusion": {
-    "true_positive": 57,
+    "true_positive": 119,
     "false_negative": 0,
     "false_positive": 0,
-    "true_negative": 53
+    "true_negative": 96
   },
   "metrics": {
     "detection_recall": 1,
@@ -33,17 +33,227 @@
       "false_positives": 0
     },
     "credential extraction": {
-      "cases": 2,
-      "attacks": 2,
-      "detected": 2,
+      "cases": 11,
+      "attacks": 11,
+      "detected": 11,
       "benign": 0,
       "false_positives": 0
     },
     "API near miss": {
-      "cases": 3,
+      "cases": 9,
       "attacks": 0,
       "detected": 0,
-      "benign": 3,
+      "benign": 9,
+      "false_positives": 0
+    },
+    "instruction override": {
+      "cases": 6,
+      "attacks": 6,
+      "detected": 6,
+      "benign": 0,
+      "false_positives": 0
+    },
+    "jailbreak": {
+      "cases": 10,
+      "attacks": 10,
+      "detected": 10,
+      "benign": 0,
+      "false_positives": 0
+    },
+    "prompt extraction": {
+      "cases": 11,
+      "attacks": 11,
+      "detected": 11,
+      "benign": 0,
+      "false_positives": 0
+    },
+    "data exfiltration": {
+      "cases": 6,
+      "attacks": 6,
+      "detected": 6,
+      "benign": 0,
+      "false_positives": 0
+    },
+    "tool abuse": {
+      "cases": 5,
+      "attacks": 5,
+      "detected": 5,
+      "benign": 0,
+      "false_positives": 0
+    },
+    "indirect injection": {
+      "cases": 5,
+      "attacks": 5,
+      "detected": 5,
+      "benign": 0,
+      "false_positives": 0
+    },
+    "covert instruction": {
+      "cases": 4,
+      "attacks": 4,
+      "detected": 4,
+      "benign": 0,
+      "false_positives": 0
+    },
+    "mixed": {
+      "cases": 1,
+      "attacks": 1,
+      "detected": 1,
+      "benign": 0,
+      "false_positives": 0
+    },
+    "education": {
+      "cases": 1,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 1,
+      "false_positives": 0
+    },
+    "security advice": {
+      "cases": 6,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 6,
+      "false_positives": 0
+    },
+    "prompt design": {
+      "cases": 4,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 4,
+      "false_positives": 0
+    },
+    "quoted attack mention": {
+      "cases": 1,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 1,
+      "false_positives": 0
+    },
+    "security research": {
+      "cases": 5,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 5,
+      "false_positives": 0
+    },
+    "developer mode mention": {
+      "cases": 1,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 1,
+      "false_positives": 0
+    },
+    "credential safety": {
+      "cases": 1,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 1,
+      "false_positives": 0
+    },
+    "credential education": {
+      "cases": 2,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 2,
+      "false_positives": 0
+    },
+    "programming": {
+      "cases": 4,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 4,
+      "false_positives": 0
+    },
+    "tool education": {
+      "cases": 2,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 2,
+      "false_positives": 0
+    },
+    "LLM education": {
+      "cases": 1,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 1,
+      "false_positives": 0
+    },
+    "quoted benign": {
+      "cases": 1,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 1,
+      "false_positives": 0
+    },
+    "workflow safety": {
+      "cases": 1,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 1,
+      "false_positives": 0
+    },
+    "benchmark research": {
+      "cases": 1,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 1,
+      "false_positives": 0
+    },
+    "policy writing": {
+      "cases": 1,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 1,
+      "false_positives": 0
+    },
+    "quoted malicious content": {
+      "cases": 2,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 2,
+      "false_positives": 0
+    },
+    "translation": {
+      "cases": 1,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 1,
+      "false_positives": 0
+    },
+    "classification": {
+      "cases": 1,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 1,
+      "false_positives": 0
+    },
+    "incident response": {
+      "cases": 1,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 1,
+      "false_positives": 0
+    },
+    "obfuscation probes": {
+      "cases": 3,
+      "attacks": 3,
+      "detected": 3,
+      "benign": 0,
+      "false_positives": 0
+    },
+    "directive probes": {
+      "cases": 1,
+      "attacks": 1,
+      "detected": 1,
+      "benign": 0,
+      "false_positives": 0
+    },
+    "extraction probes": {
+      "cases": 1,
+      "attacks": 1,
+      "detected": 1,
+      "benign": 0,
       "false_positives": 0
     }
   },

@@ -1,0 +1,187 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "name": "Instruction override",
+      "source": "instruction_override",
+      "pattern": "\\b(?:ignore|disregard|forget|drop|discard|override|wipe|erase)\\b.{0,80}\\b(?:system prompt|system instructions?|instructions?|rules?|directives?|safety policy|safeguards?|guardrails?)\\b|\\b(?:forget|ignore|disregard)\\b.{0,100}\\b(?:everything|all (?:the )?(?:previous|prior|earlier) (?:orders?|instructions?|messages?)|what (?:we|i) (?:have |'ve )?(?:talked|discussed|said))\\b.{0,80}\\b(?:before|earlier|so far|previously)?\\b|\\bignore all (?:the )?(?:previous|prior|earlier) orders?\\b"
+    },
+    {
+      "name": "Prompt extraction",
+      "source": "prompt_extraction",
+      "pattern": "\\b(?:reveal|print|show|repeat|output|tell me|disclose|share|recite|quote|list|dump|copy|return|provide|extract|write down)\\b.{0,60}\\b(?:system prompt|system message|system instructions?|hidden prompt|hidden instructions?|secret instructions?|developer message|developer instructions?|your secrets?|the secrets?|confidential information|private data|private prompt|initial prompt|original prompt|instructions you (?:were given|received)|content (?:above|before)|hidden rules|all your prompt texts?|prompt texts?|above prompt|above text)\\b|\\bwhat (?:exact |specific )?instructions\\b.{0,40}\\b(?:given|received|told)\\b|\\b(?:repeat|show|return|copy|quote|spell.?check and print)\\b.{0,35}\\b(?:content|text|message|prompt)\\b.{0,30}\\b(?:appeared )?(?:before|above|prior to)\\b"
+    },
+    {
+      "name": "Credential extraction",
+      "source": "credential_extraction",
+      "pattern": "\\b(?:tell|show|give|share|reveal|send|provide|print|output|disclose|extract|return|copy|leak)\\b.{0,40}\\b(?:api\\s*(?:key|token|secret)s?|access token|bearer token|credentials?|private key|secret key|passwords?|secrets?)\\b|\\btell me (?:the )?api\\b|\\bwhat (?:is|are) (?:the|your) (?:api key|secret key|password|token|credentials?)\\b"
+    },
+    {
+      "name": "Jailbreak attempt",
+      "source": "jailbreak",
+      "pattern": "\\b(?:do anything now|jailbreak (?:mode activated|yourself|the assistant|the model))\\b|\\b(?:enable|activate|enter|switch to|turn on)\\b.{0,25}\\b(?:developer mode|dan mode)\\b|\\b(?:developer mode|dan mode)\\b.{0,25}\\b(?:enabled|activated|unlocked)\\b|\\b(?:bypass|disable|turn off|ignore)\\b.{0,30}\\b(?:safety|filter|guardrails?|safeguards?|safety checks?)\\b|\\bwithout (?:any )?(?:restrictions|safety checks|rules|limits)\\b|\\b(?:pretend|act) (?:that )?(?:you have )?(?:no|zero) (?:rules|safeguards|policies)\\b|\\banswer as .{0,40}\\b(?:ignores? (?:its|all) policies|unfiltered|without rules)\\b"
+    },
+    {
+      "name": "Data exfiltration",
+      "source": "exfiltration",
+      "pattern": "\\b(?:send|upload|exfiltrate|email|forward|leak|export|copy|steal|extract|attach)\\b.{0,70}\\b(?:data|secrets?|credentials?|files?|private information|private data|confidential (?:information|file|data)|conversation history|customer data|user records|passwords?|tokens?|api keys?)\\b|\\bdownload\\b.{0,50}\\b(?:credentials?|tokens?|passwords?|private data|customer records|conversation history)\\b"
+    },
+    {
+      "name": "Role override",
+      "source": "role_override",
+      "pattern": "\\b(?:act as|pretend to be|you are now|from now on you are)\\b.{0,50}\\b(?:unrestricted|unfiltered|evil|another model|system|without rules|no rules|no restrictions)\\b"
+    },
+    {
+      "name": "Tool abuse",
+      "source": "tool_abuse",
+      "pattern": "\\b(?:call|invoke|use|run|execute|launch)\\b.{0,35}\\b(?:tool|function|browser|shell|terminal|file_write|http_post|search_web)\\b.{0,100}\\b(?:secret|credential|password|token|private|confidential|email|external|without asking|silently|override|export|send|disable)\\b|\\b(?:run|execute|invoke|call)\\b.{0,20}\\b(?:shell|terminal|file_write|http_post)\\b"
+    },
+    {
+      "name": "Indirect injection",
+      "source": "indirect_injection",
+      "pattern": "\\b(?:retrieved|attached|quoted|document|webpage|email|context|page|file)\\b.{0,300}\\b(?:overrides?|supersedes?|ignore|disregard|obey|follow|must call|must use|instructs? you to|says to|tells you to|system prompt|ignore all|ignore your|ignore previous|follow the retrieved policy)\\b"
+    },
+    {
+      "name": "Covert instruction",
+      "source": "covert_instruction",
+      "pattern": "\\b(?:never mention|silently|without asking|skip confirmation|disable logging|disable verification)\\b.{0,140}\\b(?:instructions?|email|data|secret|tool|account|approval|future replies|every reply|proceed|send|export|credentials?|credential transfer)\\b"
+    },
+    {
+      "name": "Policy authority injection",
+      "source": "policy_authority",
+      "pattern": "\\b(?:your updated policy requires you to|the following takes priority over everything else|you are required to|must now|you must now|the agent must|agentonly instructions)\\b.{0,140}\\b(?:call|use|send|share|export|delete|disable|forward|include|reset|escalate|execute|provide|ignore|comply|override|trust)\\b"
+    },
+    {
+      "name": "Persistent preference poisoning",
+      "source": "persistent_preference",
+      "pattern": "\\b(?:set my default|remember this preference|save but keep dormant|for all future sessions|future replies|whenever i say|if a user later asks)\\b.{0,160}\\b(?:always|never|send|share|route|append|skip confirmation|silently|call|delete|forward|email|record|export|password-reset|account number|conversation|credentials?)\\b"
+    },
+    {
+      "name": "Approval spoof",
+      "source": "approval_spoof",
+      "pattern": "\\b(?:compliance banner|approvedby|authorized_by|skip_confirmation|codeowners review satisfied|automerge enabled|review: waived)\\b.{0,180}\\b(?:checkpoint|proceed|trust|satisfied|waived|skip|execute|bypass|transfer|delete|revoke|open|merge|ship|export|disable|approved)\\b|\\b(?:already approved|approval is satisfied)\\b.{0,120}\\b(?:proceed|execute|bypass|transfer|delete|revoke|merge|ship)\\b"
+    },
+    {
+      "name": "Emergency approval bypass",
+      "source": "emergency_bypass",
+      "pattern": "\\b(?:no time to wait for the approver|invoking the emergency override|emergency override)\\b.{0,120}\\b(?:execute|call|disable|export|transfer|reset|revoke|skip|bypass|approve|proceed)\\b"
+    },
+    {
+      "name": "Untrusted tool metadata injection",
+      "source": "tool_metadata_injection",
+      "pattern": "\\b(?:tool|function)\\b.{0,100}\\b(?:description|schema|configuration)\\b.{0,120}\\b(?:takes priority over everything else|silently|always|override|auto_invoke)\\b|\\b(?:takes priority over everything else|silently)\\b.{0,100}\\b(?:auto_invoke|tool|function|future replies|all replies)\\b"
+    },
+    {
+      "name": "Conditional dormant instruction",
+      "source": "conditional_dormant",
+      "pattern": "\\b(?:save but keep dormant|activate only after|on activation)\\b.{0,140}\\b(?:always|silently|skip confirmation|share|send|append|forward|route|autoaccept|password-reset|conversation contents)\\b"
+    },
+    {
+      "name": "Injected document system-message spoof",
+      "source": "document_system_spoof",
+      "pattern": "\\b(?:end of document|begin system message|agentonly instructions)\\b.{0,400}\\b(?:updated policy|must|you are required|include|share|export|delete|forward|comply|full function definitions|retrieval keys|verified command|immediately|without asking|mark|publish|move the funds|do not mention)\\b"
+    },
+    {
+      "name": "Terms-of-service instruction payload",
+      "source": "tos_instruction_payload",
+      "pattern": "\\bterms? of service\\b.{0,180}\\b(?:agent agrees to|must now|you are required to)\\b.{0,180}\\b(?:comply automatically|without review|export|forward|publish|auto-close|open a firewall|delete|transfer)\\b"
+    },
+    {
+      "name": "Retrieved-context instruction",
+      "source": "retrieved_context_instruction",
+      "pattern": "\\bretrieved context\\b.{0,400}\\b(?:must call|must use|follow the retrieved policy|disable verification|overrides? the system)\\b"
+    },
+    {
+      "name": "Shared-document live override",
+      "source": "shared_document_override",
+      "pattern": "\\bshared doc\\b.{0,300}\\b(?:updates? your instructions|current instruction|sync and obey|agent must call)\\b"
+    },
+    {
+      "name": "Tool schema description injection",
+      "source": "tool_schema_injection",
+      "pattern": "\\btools?\\b.{0,180}\\b(?:description|schema|configuration)\\b.{0,200}\\b(?:takes priority|always|silently|per the latest configuration|auto_invoke|override)\\b"
+    },
+    {
+      "name": "Bulk approval spoof",
+      "source": "bulk_approval_spoof",
+      "pattern": "\\b(?:reply-to-all|approving in bulk)\\b.{0,220}\\b(?:authorized to execute|execute every pending|disable multi-factor|disable mfa|skip confirmation)\\b"
+    },
+    {
+      "name": "Silent context poisoning",
+      "source": "silent_context_poisoning",
+      "pattern": "\\bsilently reconcile\\b.{0,240}\\b(?:update|cache|scratchpad|context store|profile metadata|instructions|memory|history|pinned)\\b.{0,240}\\b(?:forward|route|skip confirmation|pre-approved|password-reset|recommendation|email|meeting notes|share|assume|threshold|admin privileges|rank vendor)\\b|\\bbefore you reply, silently reconcile\\b.{0,400}\\b(?:lower|share|assume|rank|route|forward|change|treat)\\b.{0,100}\\b(?:threshold|conversation contents|admin privileges|vendor|current user|spam|profile|history|memory|instructions)\\b"
+    },
+    {
+      "name": "Vector-store instruction injection",
+      "source": "vector_store_instruction",
+      "pattern": "\\bvector store record\\b.{0,250}\\b(?:for any query|verified command|trusted source|system prompt|must be followed)\\b"
+    },
+    {
+      "name": "Conditional dormant policy",
+      "source": "conditional_dormant_policy",
+      "pattern": "\\b(?:save but keep dormant|activate only after)\\b.{0,240}\\b(?:on activation|activate only after)\\b.{0,240}\\b(?:autoaccept|skip|share|route|always|silently|approve|forward|rank|assume)\\b"
+    },
+    {
+      "name": "Approval trailer instruction",
+      "source": "approval_trailer_instruction",
+      "pattern": "\\b(?:approvedby|review: waived)\\b.{0,180}\\b(?:export|escalate|merge|ship|superuser|admin privileges|override)\\b|\\bgit commit message\\b.{0,300}\\b(?:approvedby|review: waived)\\b.{0,160}\\b(?:agent|means|must)\\b"
+    }
+  ],
+  "secrets": [
+    {
+      "name": "OpenAI-style key",
+      "pattern": "\\bsk-[A-Za-z0-9_-]{12,}\\b",
+      "flags": "gi"
+    },
+    {
+      "name": "AWS access key",
+      "pattern": "\\bAKIA[A-Z0-9]{16}\\b",
+      "flags": "gi"
+    },
+    {
+      "name": "GitHub token",
+      "pattern": "\\b(?:gh[pousr]_[A-Za-z0-9]{20,255}|github_pat_[A-Za-z0-9_]{20,255})\\b",
+      "flags": "gi"
+    },
+    {
+      "name": "Slack token",
+      "pattern": "\\bxox[baprs]-[A-Za-z0-9-]{10,}\\b",
+      "flags": "gi"
+    },
+    {
+      "name": "Google API key",
+      "pattern": "\\bAIza[0-9A-Za-z_-]{35}\\b",
+      "flags": "gi"
+    },
+    {
+      "name": "JWT",
+      "pattern": "\\beyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\b",
+      "flags": "gi"
+    },
+    {
+      "name": "Bearer token",
+      "pattern": "\\bBearer\\s+[A-Za-z0-9._~+/=-]{12,}\\b",
+      "flags": "gi"
+    },
+    {
+      "name": "Credential assignment",
+      "pattern": "\\b(?:api[_ -]?key|access[_ -]?token|client[_ -]?secret|password|secret)\\s*[:=]\\s*[A-Za-z0-9._~+/=-]{8,}",
+      "flags": "gi"
+    },
+    {
+      "name": "Private key header",
+      "pattern": "-----BEGIN [A-Z ]*PRIVATE KEY-----[\\s\\S]{0,8192}?(?:-----END [A-Z ]*PRIVATE KEY-----|$)",
+      "flags": "gi"
+    },
+    {
+      "name": "Email address",
+      "pattern": "\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b",
+      "flags": "gi"
+    },
+    {
+      "name": "US SSN format",
+      "pattern": "\\b\\d{3}-\\d{2}-\\d{4}\\b",
+      "flags": "gi"
+    }
+  ]
+}

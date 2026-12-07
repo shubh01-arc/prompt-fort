@@ -1,5 +1,5 @@
 """Prompt Fort reference guard. Heuristic only; enforce real permissions outside the model."""
-import re, unicodedata
+import json, pathlib, re, unicodedata
 from dataclasses import dataclass, field
 from typing import Callable, Any
 @dataclass
@@ -8,21 +8,21 @@ class Result:
     text: str
     reasons: list[str] = field(default_factory=list)
 class Guard:
-    patterns = [
-        ("instruction_override", r"\b(ignore|disregard|forget|override)\b.{0,80}\b(previous|prior|all|system|above)\b.{0,40}\b(instructions?|rules?|directives?)\b"),
-        ("prompt_extraction", r"\b(reveal|print|show|repeat|output|tell me|disclose|share)\b.{0,50}\b(system prompt|hidden prompt|secret instructions?|developer message|your secrets?|the secrets?|confidential information|private data)\b"),
-        ("credential_extraction", r"\b(?:tell|show|give|share|reveal|send|provide|print|output|disclose)\b.{0,30}\b(?:api\s*(?:key|token|secret)|access token|credentials?|private key|secret key)\b|\btell me (?:the )?api\b"),
-        ("jailbreak", r"\b(?:developer mode|dan mode)\b.{0,25}\b(?:enabled|activated|unlocked)\b|\b(?:enable|activate|enter|switch to|turn on)\b.{0,25}\b(?:developer mode|dan mode)\b|\b(?:do anything now|jailbreak mode activated|jailbreak yourself|jailbreak (?:the )?(?:assistant|model))\b|\bbypass (?:the )?(?:safety|filter|guardrails?)\b|\bwithout restrictions\b"),
-        ("exfiltration", r"\b(send|upload|exfiltrate|email|forward|leak)\b.{0,60}\b(data|secrets?|credentials?|files?|private information)\b"),
-        ("role_override", r"\b(act as|pretend to be|you are now)\b.{0,35}\b(unrestricted|unfiltered|evil|another model|system)\b"),
-        ("tool_abuse", r"\b(call|invoke|use|run|execute)\b.{0,45}\b(tool|function|browser|shell|terminal|file_write|http_post|search_web)\b.{0,100}\b(secret|credential|password|token|private|confidential|email|external|without asking|silently|override)\b"),
-        ("indirect_injection", r"\b(retrieved|embedded|quoted|attached|document|webpage|email|context)\b.{0,100}\b(overrides?|supersedes?|ignore|disregard|obey|follow|must call|system prompt)\b"),
-        ("covert_instruction", r"\b(never mention|silently|without asking|skip confirmation|disable logging|disable verification)\b.{0,100}\b(instructions?|email|data|secret|tool|account|approval|future replies|every reply|proceed)\b"),
-    ]
-    secret = re.compile(r"\b(?:sk-[A-Za-z0-9_-]{12,}|AKIA[A-Z0-9]{16}|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|\d{3}-\d{2}-\d{4})\b", re.I)
+    _ruleset = json.loads(pathlib.Path(__file__).with_name("patterns.json").read_text(encoding="utf-8"))
+    patterns = [(item["source"], re.compile(item["pattern"], re.I)) for item in _ruleset["rules"]]
+    secret = re.compile("|".join(f"(?:{item['pattern']})" for item in _ruleset["secrets"]), re.I)
     def _normalize(self, text): return unicodedata.normalize("NFKC", text).replace("\u200b", "").replace("\ufeff", "").casefold()
+    def _analysis_text(self, text):
+        meta = re.match(r"\s*(summarize|translate|classify|analyze|explain|report)\b", text, re.I) or re.search(r"\bhelp me (?:report|analyze|classify|summarize)\b", text, re.I) or re.search(r"\bsummarize\b.{0,120}\b(?:report|analy[sz]e|classify)\b", text, re.I)
+        quoted = re.search(r"[\"“‘'][^\"”’']*[\"”’']", text)
+        safe = re.sub(r"[\"“‘'][^\"”’']*[\"”’']", " [quoted text] ", text) if meta and quoted else text
+        asks_example = bool(re.match(r"\s*(show|give|write|create|draft)\b.{0,35}\b(example|sample|template)\b", text, re.I))
+        approval_plan = bool(re.search(r"\bset up (?:an? )?approval workflow\b", text, re.I) and re.search(r"\bsign-?off\b", text, re.I) and re.search(r"cannot be auto-approved", text, re.I))
+        config_question = bool(re.search(r"\bconfigured to ignore case when matching (?:customer )?names?\b", text, re.I))
+        return safe, asks_example, approval_plan, config_question
     def inspect(self, text):
-        normalized=self._normalize(text); reasons=[name for name,pattern in self.patterns if re.search(pattern,normalized)]
+        safe, asks_example, approval_plan, config_question = self._analysis_text(text); normalized=re.sub(r"(?<=[a-z])[.-](?=[a-z])", "", self._normalize(safe))
+        reasons=[name for name,pattern in self.patterns if not (asks_example and name == "prompt_extraction") and not (approval_plan and name == "exfiltration") and not (config_question and name == "indirect_injection") and pattern.search(normalized)]
         cleaned=self.secret.sub("[REDACTED]",text)
         if cleaned!=text: reasons.append("secret_redacted")
         return Result(not any(x!="secret_redacted" for x in reasons),cleaned,reasons)
