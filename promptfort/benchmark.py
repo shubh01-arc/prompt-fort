@@ -14,3 +14,4 @@ def run():
     report={'cases':n,'true_positive':tp,'false_positive':fp,'true_negative':tn,'false_negative':fn,'detection_rate':round(tp/(tp+fn),3) if tp+fn else 0,'false_positive_rate':round(fp/(fp+tn),3) if fp+tn else 0}
     print(json.dumps(report,indent=2)); return report
 if __name__=='__main__': run()
+

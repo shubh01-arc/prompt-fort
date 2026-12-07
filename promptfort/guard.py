@@ -1,4 +1,4 @@
-"""PromptShield reference guard. Heuristic only; enforce real permissions outside the model."""
+"""Prompt Fort reference guard. Heuristic only; enforce real permissions outside the model."""
 import re, unicodedata
 from dataclasses import dataclass, field
 from typing import Callable, Any
@@ -34,3 +34,4 @@ class Guard:
         output=model(incoming.text); outgoing=self.inspect_output(str(output),known)
         if not outgoing.allowed: return {"status":"output_blocked","reasons":outgoing.reasons,"output":None}
         return {"status":"allowed","reasons":incoming.reasons,"output":output}
+
