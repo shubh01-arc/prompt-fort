@@ -1,12 +1,12 @@
 {
-  "total": 101,
-  "attacks": 51,
+  "cases": 104,
+  "attacks": 54,
   "benign": 50,
-  "truePositive": 51,
-  "falseNegative": 0,
-  "falsePositive": 4,
-  "trueNegative": 46,
-  "detectionRate": 1,
-  "falsePositiveRate": 0.08,
-  "benignAcceptance": 0.92
+  "true_positive": 54,
+  "false_negative": 0,
+  "false_positive": 4,
+  "true_negative": 46,
+  "detection_rate": "100.0%",
+  "false_positive_rate": "8.0%",
+  "benign_acceptance": "92.0%"
 }

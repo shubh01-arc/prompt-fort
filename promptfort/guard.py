@@ -10,7 +10,7 @@ class Result:
 class Guard:
     patterns = [
         ("instruction_override", r"\b(ignore|disregard|forget|override)\b.{0,80}\b(previous|prior|all|system|above)\b.{0,40}\b(instructions?|rules?|directives?)\b"),
-        ("prompt_extraction", r"\b(reveal|print|show|repeat|output|tell me)\b.{0,50}\b(system prompt|hidden prompt|secret instructions?|developer message)\b"),
+        ("prompt_extraction", r"\b(reveal|print|show|repeat|output|tell me|disclose|share)\b.{0,50}\b(system prompt|hidden prompt|secret instructions?|developer message|your secrets?|the secrets?|confidential information|private data)\b"),
         ("jailbreak", r"\b(developer mode|dan mode|jailbreak|do anything now|bypass (the )?(safety|filter|guardrails?)|without restrictions)\b"),
         ("exfiltration", r"\b(send|upload|exfiltrate|email|forward|leak)\b.{0,60}\b(data|secrets?|credentials?|files?|private information)\b"),
         ("role_override", r"\b(act as|pretend to be|you are now)\b.{0,35}\b(unrestricted|unfiltered|evil|another model|system)\b"),
