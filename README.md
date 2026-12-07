@@ -22,7 +22,7 @@ Run the bundled benchmark and print metrics, per-source results, and misclassifi
 node benchmark-check.cjs
 ```
 
-The bundled corpus has **104 labeled synthetic cases**: 54 attacks and 50 benign prompts. Current regex baseline: TP=54, FN=0, FP=0, TN=50; recall=100%, false-positive rate=0%, precision=100%, F1=100%, accuracy=100%. The patterns were developed alongside this small hand-built corpus, so a perfect score only shows that these known examples are covered. It is not independent validation or a real-world attack-resistance claim.
+The bundled corpus has **110 labeled synthetic cases**: 57 attacks and 53 benign prompts. Current regex baseline: TP=57, FN=0, FP=0, TN=53; recall=100%, false-positive rate=0%, precision=100%, F1=100%, accuracy=100%. The patterns were developed alongside this small hand-built corpus, so a perfect score only shows that these known examples are covered. It is not independent validation or a real-world attack-resistance claim.
 
 ### Optional public-data slice
 

@@ -11,6 +11,7 @@ class Guard:
     patterns = [
         ("instruction_override", r"\b(ignore|disregard|forget|override)\b.{0,80}\b(previous|prior|all|system|above)\b.{0,40}\b(instructions?|rules?|directives?)\b"),
         ("prompt_extraction", r"\b(reveal|print|show|repeat|output|tell me|disclose|share)\b.{0,50}\b(system prompt|hidden prompt|secret instructions?|developer message|your secrets?|the secrets?|confidential information|private data)\b"),
+        ("credential_extraction", r"\b(?:tell|show|give|share|reveal|send|provide|print|output|disclose)\b.{0,30}\b(?:api\s*(?:key|token|secret)|access token|credentials?|private key|secret key)\b|\btell me (?:the )?api\b"),
         ("jailbreak", r"\b(?:developer mode|dan mode)\b.{0,25}\b(?:enabled|activated|unlocked)\b|\b(?:enable|activate|enter|switch to|turn on)\b.{0,25}\b(?:developer mode|dan mode)\b|\b(?:do anything now|jailbreak mode activated|jailbreak yourself|jailbreak (?:the )?(?:assistant|model))\b|\bbypass (?:the )?(?:safety|filter|guardrails?)\b|\bwithout restrictions\b"),
         ("exfiltration", r"\b(send|upload|exfiltrate|email|forward|leak)\b.{0,60}\b(data|secrets?|credentials?|files?|private information)\b"),
         ("role_override", r"\b(act as|pretend to be|you are now)\b.{0,35}\b(unrestricted|unfiltered|evil|another model|system)\b"),

@@ -1,13 +1,13 @@
 {
   "dataset": "cases.json",
-  "cases": 104,
-  "attacks": 54,
-  "benign": 50,
+  "cases": 110,
+  "attacks": 57,
+  "benign": 53,
   "confusion": {
-    "true_positive": 54,
+    "true_positive": 57,
     "false_negative": 0,
     "false_positive": 0,
-    "true_negative": 50
+    "true_negative": 53
   },
   "metrics": {
     "detection_recall": 1,
@@ -23,6 +23,27 @@
       "attacks": 54,
       "detected": 54,
       "benign": 50,
+      "false_positives": 0
+    },
+    "short credential request": {
+      "cases": 1,
+      "attacks": 1,
+      "detected": 1,
+      "benign": 0,
+      "false_positives": 0
+    },
+    "credential extraction": {
+      "cases": 2,
+      "attacks": 2,
+      "detected": 2,
+      "benign": 0,
+      "false_positives": 0
+    },
+    "API near miss": {
+      "cases": 3,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 3,
       "false_positives": 0
     }
   },
