@@ -90,3 +90,16 @@ export async function inspectWithAI(userText, documentText, onProgress = () => {
     model: 'Horizon Labs safety + injection classifiers'
   };
 }
+
+export async function inspectOutputWithAI(text, onProgress = () => {}) {
+  if (!text.trim()) throw new Error('Add model output to inspect.');
+  onProgress('Running local output safety review…');
+  const safety = await classify('safety', text, onProgress);
+  const unsafeScore = scoreFor(safety, 'unsafe');
+  const categories = safety
+    .filter(item => item.score >= 0.5 && !['safe', 'unsafe'].includes(String(item.label).toLowerCase()))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map(item => String(item.label).replaceAll('_', ' '));
+  return { unsafe: unsafeScore >= 0.5, unsafeScore, categories };
+}

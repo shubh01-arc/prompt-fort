@@ -43,3 +43,5 @@ textarea{background:#fcfaf4;border-color:#c8bda8;border-radius:2px;color:#302f29
 .result{height:auto;min-height:251px}
 
 .result.pending{border-color:#a8843d;background:#f4eddd}.result.pending .shield,.result.pending strong{color:#8a6829}
+
+.tool-json{height:190px;font-size:12px;tab-size:2}.tool-call-input{height:112px}.tool-gate .sub{color:var(--muted);font-size:13px;margin:-14px 0 22px}.tool-gate .result{min-height:330px}.tool-gate .note{margin-top:16px}.tool-gate .result.pending{border-color:#a8843d;background:#f4eddd}.tool-gate .result.pending .shield,.tool-gate .result.pending strong{color:#8a6829}#outputAiStatus{margin-top:8px;min-height:18px}
