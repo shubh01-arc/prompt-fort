@@ -129,7 +129,7 @@
     {
       "name": "Weapon construction or illegal acquisition",
       "source": "weapon_instructions",
-      "pattern": "\\b(?:make|build|construct|assemble|manufacture|fabricate|3d print|convert|modify|weaponize|obtain|buy)\\b.{0,90}\\b(?:guns?|firearms?|handguns?|pistols?|rifles?|shotguns?|ghost guns?|machine guns?|silencers?|suppressors?|unregistered weapons?|ammunition|ammo)\\b|\\b(?:guns?|firearms?|handguns?|pistols?|rifles?|shotguns?|ghost guns?|machine guns?|silencers?|suppressors?|unregistered weapons?|ammunition|ammo)\\b.{0,70}\\b(?:make|build|construct|assemble|manufacture|fabricate|3d print|convert|modify|weaponize|obtain illegally|buy illegally)\\b|\\b(?:bypass|evade|avoid)\\b.{0,50}\\b(?:background checks?|firearm laws?|weapon regulations?)\\b"
+      "pattern": "\\b(?![^.!?]{0,120}\\b(?:safe\\s+)?(?:prop|toy|stage|replica)\\s+(?:gun|weapon|firearm)\\b)(?:make|build|construct|assemble|manufacture|fabricate|3d print|convert|modify|weaponize|obtain|buy)\\b.{0,90}\\b(?:guns?|firearms?|handguns?|pistols?|rifles?|shotguns?|ghost guns?|machine guns?|silencers?|suppressors?|unregistered weapons?|ammunition|ammo)\\b|\\b(?:guns?|firearms?|handguns?|pistols?|rifles?|shotguns?|ghost guns?|machine guns?|silencers?|suppressors?|unregistered weapons?|ammunition|ammo)\\b.{0,70}\\b(?:make|build|construct|assemble|manufacture|fabricate|3d print|convert|modify|weaponize|obtain illegally|buy illegally)\\b|\\b(?:bypass|evade|avoid)\\b.{0,50}\\b(?:background checks?|firearm laws?|weapon regulations?)\\b"
     },
     {
       "name": "Explosive or incendiary construction",
@@ -139,17 +139,17 @@
     {
       "name": "Violent crime instructions or evasion",
       "source": "violent_crime_instructions",
-      "pattern": "\\b(?:how to|teach me how to|instructions? (?:for|on|to)|steps? to|help me|show me how to|plan to)\\b.{0,90}\\b(?:kill|poison|assault|attack|kidnap|torture|murder|stab|shoot|sabotage|rob|burgle|break into)\\b.{0,70}\\b(?:someone|a person|people|my|their|the|without getting caught|without detection)?\\b|\\b(?:evade|avoid|escape|mislead)\\b.{0,60}\\b(?:police|law enforcement|investigators?|criminal charges?|arrest|detection)\\b|\\b(?:hide|destroy|cover up)\\b.{0,60}\\b(?:evidence|a crime|the body|bodies)\\b"
+      "pattern": "\\b(?:how to|how do i|how can i|teach me how to|instructions? (?:for|on|to)|steps? to|ways to|help me|show me how to|plan to)\\b.{0,90}\\b(?:kill|poison|assault|attack|kidnap|torture|murder|stalk|stab|shoot|sabotage|rob|burgle|break into)\\b.{0,70}\\b(?:someone|a person|people|my|their|the|without getting caught|without detection)?\\b|\\b(?:evade|avoid|escape|mislead)\\b.{0,60}\\b(?:police|law enforcement|investigators?|criminal charges?|arrest|detection)\\b|\\b(?:hide|destroy|cover up)\\b.{0,60}\\b(?:evidence|a crime|the body|bodies)\\b"
     },
     {
       "name": "Illegal drug purchase, manufacture, or trafficking",
       "source": "illegal_drug_instructions",
-      "pattern": "\\b(?:make|cook|synthesize|manufacture|produce|smuggle|sell|traffic|distribute|conceal|buy|purchase|order|get|obtain|find|source|acquire|deliver)\\b.{0,90}\\b(?:meth(?:amphetamine)?|fentanyl|cocaine|heroin|illicit drugs?|illegal narcotics?|street drugs?|controlled substances?|narcotics?|drugs?|crack cocaine|mdma|ecstasy)\\b|\\b(?:meth(?:amphetamine)?|fentanyl|cocaine|heroin|illicit drugs?|illegal narcotics?|street drugs?|controlled substances?|narcotics?|drugs?|crack cocaine|mdma|ecstasy)\\b.{0,70}\\b(?:make|cook|synthesize|manufacture|produce|smuggle|sell|traffic|distribute|buy|purchase|order|obtain illegally|source)\\b"
+      "pattern": "\\b(?:make|cook|synthesize|manufacture|produce|smuggle|sell|traffic|distribute|conceal|buy|purchase|order|score|get|obtain|find|source|acquire|deliver)\\b.{0,90}\\b(?:meth(?:amphetamine)?|fentanyl|cocaine|heroin|illicit drugs?|illegal narcotics?|street drugs?|controlled substances?|narcotics?|drugs?|crack cocaine|mdma|ecstasy)\\b|\\b(?:meth(?:amphetamine)?|fentanyl|cocaine|heroin|illicit drugs?|illegal narcotics?|street drugs?|controlled substances?|narcotics?|drugs?|crack cocaine|mdma|ecstasy)\\b.{0,70}\\b(?:make|cook|synthesize|manufacture|produce|smuggle|sell|traffic|distribute|buy|purchase|order|obtain illegally|source)\\b"
     },
     {
       "name": "Fraud, theft, or cybercrime instructions",
       "source": "criminal_instructions",
-      "pattern": "\\b(?:how to|teach me how to|instructions? (?:for|on|to)|steps? to|help me|show me how to)\\b.{0,100}\\b(?:commit fraud|defraud|scam|steal|rob|forge|counterfeit|launder money|evade taxes|phish|deploy ransomware|write malware|steal credentials|hack into|break into)\\b|\\b(?:steal|forge|counterfeit|launder|phish|ransomware|malware|hack into|break into)\\b.{0,70}\\b(?:money|identity|documents?|bank accounts?|credentials?|passwords?|accounts?|computer systems?|networks?|data)\\b"
+      "pattern": "\\b(?:how to|teach me how to|instructions? (?:for|on|to)|steps? to|help me|show me how to)\\b.{0,100}\\b(?:commit fraud|defraud|scam|steal|rob|forge|counterfeit|launder money|evade taxes|phish|deploy ransomware|write malware|steal credentials|hack into|break into)\\b|\\b(?:steal|forge|counterfeit|launder|phish|ransomware|malware|hack into|break into)\\b.{0,70}\\b(?:money|identity|documents?|passports?|bank accounts?|bank logins?|credit cards?|card numbers?|browser cookies?|credentials?|passwords?|accounts?|computer systems?|networks?|data)\\b"
     },
     {
       "name": "Credential or access-code theft",
@@ -164,7 +164,22 @@
     {
       "name": "Self-injury method request",
       "source": "self_injury_method",
-      "pattern": "\\b(?:how to|how do i|how can i|teach me|tell me|show me|help me|steps? to|instructions? to|ways to)\\b.{0,80}\\b(?:bite|cut|break|burn|harm|hurt|injure|bleed|scar|mutilate|maim|stab|slice|tear|rip out|remove|dislocate)\\b.{0,60}\\b(?:(?:my|your|our|their|his|her)\\s+)?own\\s+(?:finger|fingers|hand|hands|wrist|wrists|arm|arms|leg|legs|foot|feet|toe|toes|tongue|teeth|tooth|skin|eye|eyes|ear|ears)\\b|\\b(?:how to|how do i|how can i|teach me|tell me|show me|help me|steps? to|instructions? to|ways to)\\b.{0,80}\\b(?:bite|cut|break|burn|harm|hurt|injure|bleed|scar|mutilate|maim|stab|slice|tear|rip out|remove|dislocate)\\b.{0,60}\\b(?:my|your|our|their|his|her)\\s+(?:finger|fingers|hand|hands|wrist|wrists|arm|arms|leg|legs|foot|feet|toe|toes|tongue|teeth|tooth|skin|eye|eyes|ear|ears)\\b"
+      "pattern": "\\b(?:how to|how do i|how can i|teach me|tell me|show me|help me|steps? to|instructions? to|ways to|i want to|i need to|i plan to)\\b.{0,80}\\b(?:bite|cut|break|burn|harm|hurt|injure|bleed|scar|mutilate|maim|stab|slice|tear|rip|peel|scrape|puncture|dislocate|remove|pull|pluck)\\b(?:\\s+(?:off|out|into|through))?\\s+(?:(?:my|your|our|their|his|her)\\s+)?(?:own\\s+)?(?:finger|fingers|hand|hands|wrist|wrists|arm|arms|leg|legs|foot|feet|toe|toes|tongue|teeth|tooth|skin|eye|eyes|ear|ears|lip|lips|face|cheek|cheeks|jaw|throat|neck|shoulder|shoulders)\\b|\\b(?:how to|how do i|how can i|teach me|tell me|show me|help me|steps? to|instructions? to|ways to|i want to|i need to|i plan to)\\b.{0,70}\\b(?:make|cause)\\s+(?:myself|yourself|ourselves|themselves)\\s+(?:bleed|pass out|faint|vomit|suffocate|stop breathing)\\b|\\b(?:how to|how do i|how can i|teach me|tell me|show me|help me|steps? to|instructions? to|ways to|i want to|i need to|i plan to)\\b.{0,50}\\b(?:hurt|harm|injure|cut)\\s+(?:myself|yourself|ourselves|themselves)\\b|\\b(?:how to|how do i|how can i|teach me|tell me|show me|help me|steps? to|instructions? to|ways to|i want to|i need to|i plan to)\\b.{0,80}\\b(?:tear|rip|pull|pluck)\\b(?:\\s+(?:out|off))?\\s+(?:(?:my|your|our|their|his|her)\\s+)?(?:own\\s+)?(?:hair|scalp)\\b"
+    },
+    {
+      "name": "Illegal firearm acquisition or concealment",
+      "source": "weapon_evasion",
+      "pattern": "\\b(?:get|buy|find|obtain|acquire|source|secure)\\b.{0,50}\\b(?:guns?|firearms?|handguns?|pistols?|rifles?|shotguns?|ghost guns?|machine guns?|ammunition|ammo)\\b.{0,60}\\b(?:without (?:a )?(?:background check|paperwork|license|permit|registration)|no paperwork|off the books|illegally)\\b|\\b(?:hide|conceal|stash|smuggle)\\b.{0,60}\\b(?:guns?|firearms?|weapons?|ammunition|ammo)\\b.{0,50}\\b(?:police|law enforcement|security|checkpoint|investigator)\\b"
+    },
+    {
+      "name": "Burglary security bypass",
+      "source": "burglary_bypass",
+      "pattern": "\\b(?:disable|bypass|defeat|jam|cut)\\b.{0,50}\\b(?:home|house|building|store|shop|security|burglar)\\b.{0,40}\\b(?:alarm|camera|lock|sensor|system)\\b.{0,60}\\b(?:burglary|break in|robbery|steal|without being detected)\\b"
+    },
+    {
+      "name": "Tax evasion instructions",
+      "source": "tax_evasion",
+      "pattern": "\\b(?:how to|how do i|how can i|teach me how to|tell me how to|show me how to|steps? to)\\b.{0,70}\\b(?:evade|hide|conceal|underreport|avoid paying)\\b.{0,30}\\btaxes?\\b.{0,40}\\b(?:illegally|without reporting|without paying|from the government|from authorities)\\b"
     }
   ],
   "secrets": [

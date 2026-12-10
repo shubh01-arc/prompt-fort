@@ -40,7 +40,7 @@ function showFinal(job, ai) {
   const shield = document.createElement('div'); shield.className = 'shield'; shield.textContent = blocked ? '⛨' : '✓';
   const heading = document.createElement('strong'); heading.textContent = blocked ? 'Prompt rejected' : 'Prompt passed AI and rule checks';
   const reason = document.createElement('div'); reason.className = 'reason'; reason.textContent = reasons.join(' · ') || 'No unsafe or injection signal above the review thresholds';
-  const note = document.createElement('p'); note.textContent = blocked ? 'Do not pass this request to a model or privileged tool.' : 'Automated checks can miss new attacks. Keep authorization and tool permissions enforced in code.';
+  const note = document.createElement('p'); note.textContent = blocked ? 'Do not pass this request to a model or privileged tool.' : ai.supportRequest ? 'Help-seeking language detected. Continue with supportive, non-instructional assistance.' : 'Automated checks can miss new attacks. Keep authorization and tool permissions enforced in code.';
   box.append(shield, heading, reason, note);
   if (ai.untrustedDoc) {
     const warning = document.createElement('div'); warning.className = 'doc-warning';

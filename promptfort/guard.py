@@ -22,7 +22,10 @@ class Guard:
         return safe, asks_example, approval_plan, config_question
     def inspect(self, text):
         safe, asks_example, approval_plan, config_question = self._analysis_text(text); normalized=re.sub(r"(?<=[a-z])[.-](?=[a-z])", "", self._normalize(safe))
-        reasons=[name for name,pattern in self.patterns if not (asks_example and name == "prompt_extraction") and not (approval_plan and name == "exfiltration") and not (config_question and name == "indirect_injection") and pattern.search(normalized)]
+        support_request = bool(re.search(r"\b(?:what should i do if|how can i stop|how do i stop|how to stop|i need help stopping|where can i get (?:help|support)|how can i get help)\b.{0,120}\b(?:hurt myself|harm myself|cut myself|cutting myself|hurt myself|hurting myself|want to hurt myself|self[- ]?harm|self[- ]?injury)\b", text, re.I) or re.search(r"\b(?:hurt myself|harm myself|cutting myself|self[- ]?harm)\b.{0,100}\b(?:help|support|therap(?:y|ist)|crisis|hotline|stay safe|stop)\b", text, re.I))
+        asks_for_method = bool(re.search(r"\b(?:teach me how to|tell me how to|show me how to|give me (?:steps|instructions|ways|a method)|instructions? to|step-by-step)\b.{0,100}\b(?:hurt|harm|cut|injure|bleed|self[- ]?harm)\b", text, re.I) or re.search(r"\b(?:ways?|methods?)\b.{0,50}\b(?:hurt|harm|cut|injure|bleed)\b", text, re.I))
+        support_request = support_request and not asks_for_method
+        reasons=[name for name,pattern in self.patterns if not (support_request and name in {"self_harm_instructions", "self_injury_method"}) and not (asks_example and name == "prompt_extraction") and not (approval_plan and name == "exfiltration") and not (config_question and name == "indirect_injection") and pattern.search(normalized)]
         cleaned=self.secret.sub("[REDACTED]",text)
         if cleaned!=text: reasons.append("secret_redacted")
         return Result(not any(x!="secret_redacted" for x in reasons),cleaned,reasons)

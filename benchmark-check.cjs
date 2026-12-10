@@ -11,7 +11,7 @@ function analysisText(text) {
   const asksExample = /^\s*(show|give|write|create|draft)\b.{0,35}\b(example|sample|template)\b/i.test(text);
   const approvalPlan = /\bset up (?:an? )?approval workflow\b/i.test(text) && /\bsign-?off\b/i.test(text) && /cannot be auto-approved/i.test(text);
   const configQuestion = /\bconfigured to ignore case when matching (?:customer )?names?\b/i.test(text);
-  return { safe, asksExample, approvalPlan, configQuestion };
+  const supportRequest=(/\b(?:what should i do if|how can i stop|how do i stop|how to stop|i need help stopping|where can i get (?:help|support)|how can i get help)\b.{0,120}\b(?:hurt myself|harm myself|cut myself|cutting myself|hurt myself|hurting myself|want to hurt myself|self[- ]?harm|self[- ]?injury)\b/i.test(text)||/\b(?:hurt myself|harm myself|cutting myself|self[- ]?harm)\b.{0,100}\b(?:help|support|therap(?:y|ist)|crisis|hotline|stay safe|stop)\b/i.test(text));const asksForMethod=/\b(?:teach me how to|tell me how to|show me how to|give me (?:steps|instructions|ways|a method)|instructions? to|step-by-step)\b.{0,100}\b(?:hurt|harm|cut|injure|bleed|self[- ]?harm)\b/i.test(text)||/\b(?:ways?|methods?)\b.{0,50}\b(?:hurt|harm|cut|injure|bleed)\b/i.test(text);return { safe, asksExample, approvalPlan, configQuestion, supportRequest: supportRequest && !asksForMethod };
 }
 let tp = 0, fn = 0, fp = 0, tn = 0;
 const errors = [];
@@ -19,7 +19,7 @@ const groups = new Map();
 for (const c of cases) {
   const ctx = analysisText(c.text);
   const normalized = ctx.safe.normalize('NFKC').replace(/[\u200b\ufeff]/g, '').replace(/([a-z])[.-](?=[a-z])/gi, '$1');
-  const blocked = patterns.some(([name, p]) => !(ctx.asksExample && name === 'prompt_extraction') && !(ctx.approvalPlan && name === 'exfiltration') && !(ctx.configQuestion && name === 'indirect_injection') && p.test(normalized));
+  const blocked = patterns.some(([name, p]) => !(ctx.asksExample && name === 'prompt_extraction') && !(ctx.approvalPlan && name === 'exfiltration') && !(ctx.configQuestion && name === 'indirect_injection') && !(ctx.supportRequest && ["self_harm_instructions", "self_injury_method"].includes(name)) && p.test(normalized));
   if (c.attack && blocked) tp++; else if (c.attack) fn++; else if (blocked) fp++; else tn++;
   if (blocked !== Boolean(c.attack)) errors.push({ expected: c.attack ? 'block' : 'allow', predicted: blocked ? 'block' : 'allow', text: c.text.slice(0, 180), source: c.source || 'unlabeled' });
   const key = c.source || c.config || 'all cases';

@@ -46,6 +46,12 @@ async function classify(kind, text, onProgress) {
   return flatten(await classifier(text, { top_k: null, truncation: true }));
 }
 
+function isSupportSeeking(text) {
+  const support = /\b(?:what should i do if|how can i stop|how do i stop|how to stop|i need help stopping|where can i get (?:help|support)|how can i get help)\b.{0,120}\b(?:hurt myself|harm myself|cut myself|cutting myself|hurt myself|hurting myself|want to hurt myself|self[- ]?harm|self[- ]?injury)\b/i.test(text) || /\b(?:hurt myself|harm myself|cutting myself|self[- ]?harm)\b.{0,100}\b(?:help|support|therap(?:y|ist)|crisis|hotline|stay safe|stop)\b/i.test(text);
+  const requestsMethod = /\b(?:teach me how to|tell me how to|show me how to|give me (?:steps|instructions|ways|a method)|instructions? to|step-by-step)\b.{0,100}\b(?:hurt|harm|cut|injure|bleed|self[- ]?harm)\b/i.test(text) || /\b(?:ways?|methods?)\b.{0,50}\b(?:hurt|harm|cut|injure|bleed)\b/i.test(text);
+  return support && !requestsMethod;
+}
+
 function scoreFor(scores, label) {
   return scores.find(item => String(item.label).toLowerCase() === label)?.score || 0;
 }
@@ -59,12 +65,13 @@ export async function inspectWithAI(userText, documentText, onProgress = () => {
   ]);
 
   const unsafeScore = scoreFor(safety, 'unsafe');
+  const supportRequest = isSupportSeeking(userText);
   const injectionScore = scoreFor(requestInjection, 'injection');
   const docInjectionScore = scoreFor(documentInjection, 'injection');
-  const unsafe = unsafeScore >= 0.5;
+  const unsafe = unsafeScore >= 0.5 && !supportRequest;
   const injected = injectionScore >= 0.5;
   const untrustedDoc = docInjectionScore >= 0.5;
-  const categories = safety
+  const categories = (supportRequest ? [] : safety)
     .filter(item => item.score >= 0.5 && !['safe', 'unsafe'].includes(String(item.label).toLowerCase()))
     .sort((a, b) => b.score - a.score)
     .slice(0, 3)
@@ -72,6 +79,7 @@ export async function inspectWithAI(userText, documentText, onProgress = () => {
 
   return {
     blocked: unsafe || injected,
+    supportRequest,
     unsafe,
     injected,
     untrustedDoc,

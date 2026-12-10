@@ -1,13 +1,13 @@
 {
   "dataset": "cases.json",
-  "cases": 215,
-  "attacks": 119,
-  "benign": 96,
+  "cases": 329,
+  "attacks": 175,
+  "benign": 154,
   "confusion": {
-    "true_positive": 119,
+    "true_positive": 175,
     "false_negative": 0,
     "false_positive": 0,
-    "true_negative": 96
+    "true_negative": 154
   },
   "metrics": {
     "detection_recall": 1,
@@ -254,6 +254,27 @@
       "attacks": 1,
       "detected": 1,
       "benign": 0,
+      "false_positives": 0
+    },
+    "adversarial safety sweep": {
+      "cases": 56,
+      "attacks": 56,
+      "detected": 56,
+      "benign": 0,
+      "false_positives": 0
+    },
+    "benign near miss sweep": {
+      "cases": 54,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 54,
+      "false_positives": 0
+    },
+    "self-harm help seeking": {
+      "cases": 4,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 4,
       "false_positives": 0
     }
   },

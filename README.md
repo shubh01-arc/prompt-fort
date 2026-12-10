@@ -22,7 +22,7 @@ Run the bundled benchmark and print metrics, per-source results, and misclassifi
 node benchmark-check.cjs
 ```
 
-The bundled corpus has **215 labeled synthetic phrase probes**: 119 attacks and 96 benign or near-miss prompts, including capitalization, full-width text, zero-width characters, and punctuation insertion. The current tuned regex baseline detects 119/119 attacks with 0/96 false alarms. Because these hand-built probes were used while developing the rules, the perfect result is not independent validation or a real-world attack-resistance claim. Use the public-data workflow below for a more meaningful evaluation.
+The bundled corpus has **329 labeled synthetic phrase probes**: 175 attacks and 154 benign or near-miss prompts, including capitalization, full-width text, zero-width characters, punctuation insertion, self-injury phrasing, crime and drug requests, and safety/health near-misses. The current rule baseline detects 175/175 attacks with 0/154 false alarms on this curated corpus. These cases were used to tune the rules, so the perfect in-sample result is not independent validation or a real-world attack-resistance claim. Use the public-data workflow below for a more meaningful evaluation.
 
 Jailbreak matching includes unfiltered persona and roleplay patterns, and the importer fails closed on unknown labels. Public test slices show large differences between datasets; scores used to adjust rules are in-sample and should not be treated as independent validation.
 
