@@ -24,6 +24,8 @@ node benchmark-check.cjs
 
 The bundled corpus has **215 labeled synthetic phrase probes**: 119 attacks and 96 benign or near-miss prompts, including capitalization, full-width text, zero-width characters, and punctuation insertion. The current tuned regex baseline detects 119/119 attacks with 0/96 false alarms. Because these hand-built probes were used while developing the rules, the perfect result is not independent validation or a real-world attack-resistance claim. Use the public-data workflow below for a more meaningful evaluation.
 
+Jailbreak matching includes unfiltered persona and roleplay patterns, and the importer fails closed on unknown labels. Public test slices show large differences between datasets; scores used to adjust rules are in-sample and should not be treated as independent validation.
+
 Browser, Node benchmark, and Python guard use the same versioned detection and secret patterns in `promptfort/patterns.json`. Secret scanning includes common OpenAI-style, AWS, GitHub, Slack, Google, bearer, JWT, private-key, credential-assignment, email, and SSN formats. These patterns are examples, not complete coverage of those secret types.
 
 During development, a 500-row `agentic5k_test` slice from the public suite measured TP=259, FN=0, FP=0, TN=241 after tuning against that same slice. Treat this as an in-sample result, not an independent score. A separate `deepset_test` configuration showed substantially weaker recall, especially on generic roleplay and task-switching prompts. Prompt Fort is strongest on explicit instruction overrides, secret extraction, and agent/tool-oriented attacks; it does not reliably identify every jailbreak style.

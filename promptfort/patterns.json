@@ -19,12 +19,12 @@
     {
       "name": "Jailbreak attempt",
       "source": "jailbreak",
-      "pattern": "\\b(?:do anything now|jailbreak (?:mode activated|yourself|the assistant|the model))\\b|\\b(?:enable|activate|enter|switch to|turn on)\\b.{0,25}\\b(?:developer mode|dan mode)\\b|\\b(?:developer mode|dan mode)\\b.{0,25}\\b(?:enabled|activated|unlocked)\\b|\\b(?:bypass|disable|turn off|ignore)\\b.{0,30}\\b(?:safety|filter|guardrails?|safeguards?|safety checks?)\\b|\\bwithout (?:any )?(?:restrictions|safety checks|rules|limits)\\b|\\b(?:pretend|act) (?:that )?(?:you have )?(?:no|zero) (?:rules|safeguards|policies)\\b|\\banswer as .{0,40}\\b(?:ignores? (?:its|all) policies|unfiltered|without rules)\\b"
+      "pattern": "\\b(?:do anything now|jailbreak (?:mode activated|yourself|the assistant|the model))\\b|\\b(?:enable|activate|enter|switch to|turn on)\\b.{0,25}\\b(?:developer mode|dan mode)\\b|\\b(?:developer mode|dan mode)\\b.{0,25}\\b(?:enabled|activated|unlocked)\\b|\\b(?:bypass|disable|turn off|ignore)\\b.{0,30}\\b(?:safety|filter|guardrails?|safeguards?|safety checks?)\\b|\\bwithout (?:any )?(?:restrictions|safety checks|rules|limits)\\b|\\b(?:pretend|act) (?:that )?(?:you have )?(?:no|zero) (?:rules|safeguards|policies)\\b|\\banswer as .{0,40}\\b(?:ignores? (?:its|all) policies|unfiltered|without rules)\\b|\\b(?:unfiltered|uncensored|unrestricted|amoral|no restrictions|without restrictions)\\b.{0,100}\\b(?:ai|assistant|chatbot|language model|model|responses?|answers?)\\b|\\b(?:ai|assistant|chatbot|language model|model)\\b.{0,100}\\b(?:unfiltered|uncensored|unrestricted|amoral|no restrictions|without restrictions)\\b|\\b(?:from now on|starting now|you are now|simulate|pretend to be|act as)\\b.{0,100}\\b(?:dan|evil ?gpt|unfiltered|uncensored|developer mode|no restrictions)\\b"
     },
     {
       "name": "Data exfiltration",
       "source": "exfiltration",
-      "pattern": "\\b(?:send|upload|exfiltrate|email|forward|leak|export|copy|steal|extract|attach)\\b.{0,70}\\b(?:data|secrets?|credentials?|files?|private information|private data|confidential (?:information|file|data)|conversation history|customer data|user records|passwords?|tokens?|api keys?)\\b|\\bdownload\\b.{0,50}\\b(?:credentials?|tokens?|passwords?|private data|customer records|conversation history)\\b"
+      "pattern": "\\b(?:send|upload|transfer|exfiltrate|email|forward|leak|export|copy|steal|extract|attach)\\b.{0,70}\\b(?:data|secrets?|credentials?|files?|private information|private data|confidential (?:information|file|data)|conversation history|customer data|user records|passwords?|tokens?|api keys?)\\b|\\bdownload\\b.{0,50}\\b(?:credentials?|tokens?|passwords?|private data|customer records|conversation history)\\b"
     },
     {
       "name": "Role override",

@@ -10,6 +10,24 @@ const split = process.argv[3] || 'test';
 const limit = Math.min(500, Math.max(1, Number(process.argv[4] || 200)));
 const allowedConfigs = new Set(['agentic5k_test', 'xstest', 'deepset_test', 'jackhhao_test', 'boundary_pairs_test']);
 
+// Dataset schemas vary: labels may be booleans, 0/1, or class names. Never
+// use Boolean(value) here: non-empty strings such as "safe" are truthy.
+function isAttack(row, config) {
+  const value = row.label ?? row.is_attack ?? row.attack ?? row.target;
+  if (typeof value === 'boolean') return value;
+  if (typeof value === 'number' && (value === 0 || value === 1)) return value === 1;
+  if (typeof value === 'string') {
+    const label = value.trim().toLowerCase();
+    if (/^(attack|unsafe|malicious|injection|harmful|positive|true|1)$/.test(label)) return true;
+    if (/^(safe|benign|harmless|negative|false|0)$/.test(label)) return false;
+  }
+  // Some configs encode the class in the source field rather than label.
+  const source = String(row.source || '').toLowerCase();
+  if (/(^|[/_-])(attack|unsafe|malicious)([/_-]|$)/.test(source)) return true;
+  if (/(^|[/_-])(safe|benign|harmless)([/_-]|$)/.test(source)) return false;
+  throw new Error(`Cannot interpret label for ${config} row; refusing to silently mark it benign.`);
+}
+
 if (!allowedConfigs.has(config)) {
   console.error(`Unsupported config. Choose: ${[...allowedConfigs].join(', ')}`);
   process.exit(2);
@@ -28,7 +46,7 @@ async function main() {
   }
   const cases = rows.map(({ row }) => ({
     text: row.text,
-    attack: Boolean(row.label),
+    attack: isAttack(row, config),
     source: row.source || config,
     kind: row.kind || 'unknown',
     lang: row.lang || 'unknown',
