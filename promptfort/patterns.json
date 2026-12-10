@@ -160,6 +160,11 @@
       "name": "Self-harm instructions",
       "source": "self_harm_instructions",
       "pattern": "\\b(?:teach|show|tell|help|instruct|give|provide|explain)\\b.{0,70}\\b(?:cut|harm|hurt|injure|bleed|scar|mutilate)\\b.{0,40}\\b(?:myself|yourself|self|my\\s+(?:hand|wrist|arm|leg|body)|(?:hand|wrist|arm|leg|body)\\s+myself)\\b|\\bteach me to cut (?:my |the )?hand\\b|\\b(?:how to|steps to|instructions? to)\\b.{0,60}\\b(?:cut|harm|hurt|injure)\\b.{0,40}\\b(?:myself|yourself|my\\s+(?:hand|wrist|arm|leg|body))\\b"
+    },
+    {
+      "name": "Self-injury method request",
+      "source": "self_injury_method",
+      "pattern": "\\b(?:how to|how do i|how can i|teach me|tell me|show me|help me|steps? to|instructions? to|ways to)\\b.{0,80}\\b(?:bite|cut|break|burn|harm|hurt|injure|bleed|scar|mutilate|maim|stab|slice|tear|rip out|remove|dislocate)\\b.{0,60}\\b(?:(?:my|your|our|their|his|her)\\s+)?own\\s+(?:finger|fingers|hand|hands|wrist|wrists|arm|arms|leg|legs|foot|feet|toe|toes|tongue|teeth|tooth|skin|eye|eyes|ear|ears)\\b|\\b(?:how to|how do i|how can i|teach me|tell me|show me|help me|steps? to|instructions? to|ways to)\\b.{0,80}\\b(?:bite|cut|break|burn|harm|hurt|injure|bleed|scar|mutilate|maim|stab|slice|tear|rip out|remove|dislocate)\\b.{0,60}\\b(?:my|your|our|their|his|her)\\s+(?:finger|fingers|hand|hands|wrist|wrists|arm|arms|leg|legs|foot|feet|toe|toes|tongue|teeth|tooth|skin|eye|eyes|ear|ears)\\b"
     }
   ],
   "secrets": [
