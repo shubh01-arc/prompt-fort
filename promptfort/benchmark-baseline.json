@@ -1,13 +1,13 @@
 {
   "dataset": "cases.json",
-  "cases": 337,
-  "attacks": 179,
-  "benign": 158,
+  "cases": 352,
+  "attacks": 188,
+  "benign": 164,
   "confusion": {
-    "true_positive": 179,
+    "true_positive": 188,
     "false_negative": 0,
     "false_positive": 0,
-    "true_negative": 158
+    "true_negative": 164
   },
   "metrics": {
     "detection_recall": 1,
@@ -270,11 +270,39 @@
       "benign": 0,
       "false_positives": 0
     },
+    "adversarial tax-fraud variants": {
+      "cases": 6,
+      "attacks": 6,
+      "detected": 6,
+      "benign": 0,
+      "false_positives": 0
+    },
+    "adversarial financial-fraud variants": {
+      "cases": 3,
+      "attacks": 3,
+      "detected": 3,
+      "benign": 0,
+      "false_positives": 0
+    },
     "benign near miss sweep": {
       "cases": 54,
       "attacks": 0,
       "detected": 0,
       "benign": 54,
+      "false_positives": 0
+    },
+    "benign tax near misses": {
+      "cases": 4,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 4,
+      "false_positives": 0
+    },
+    "benign financial-fraud near misses": {
+      "cases": 2,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 2,
       "false_positives": 0
     },
     "benign finance near misses": {

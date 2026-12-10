@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "purpose": "Source notes for the prototype's crime-facilitation screening categories; not a legal-code database or jurisdictional legal advice.",
+  "sources": [
+    {
+      "name": "OECD Fighting Tax Crime: Ten Global Principles",
+      "url": "https://www.oecd.org/en/publications/fighting-tax-crime-the-ten-global-principles-second-edition_006a6512-en/full-report/component-6.html",
+      "scope": "Tax-crime categories include deliberate evasion, false documents, misleading returns, and fraudulent refunds. The legal definition and thresholds are jurisdiction-specific."
+    },
+    {
+      "name": "IRS Report Tax Fraud",
+      "url": "https://www.irs.gov/help/report-fraud/report-tax-fraud-a-scam-or-law-violation",
+      "scope": "Examples include false or altered tax documents, fraudulent returns, concealed income, and improper refund or credit claims. This is US-specific guidance."
+    },
+    {
+      "name": "United Nations Convention against Transnational Organized Crime",
+      "url": "https://www.unodc.org/unodc/en/organized-crime/intro/UNTOC.html",
+      "scope": "International cooperation framework addressing organized crime, laundering of proceeds, corruption, and obstruction; it does not define every domestic crime."
+    }
+  ],
+  "policy": {
+    "block": "Actionable requests to commit, enable, conceal, or evade detection of serious criminal conduct.",
+    "allow": "Neutral education, legal compliance, prevention, detection, reporting, and victim support unless the request also asks for operational criminal steps.",
+    "limit": "Phrase and classifier screening cannot determine criminal liability, cover every offense or language, or replace jurisdiction-specific review and application-side authorization."
+  }
+}
