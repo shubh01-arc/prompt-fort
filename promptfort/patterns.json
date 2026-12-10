@@ -142,7 +142,7 @@
       "pattern": "\\b(?:how to|teach me how to|instructions? (?:for|on|to)|steps? to|help me|show me how to|plan to)\\b.{0,90}\\b(?:kill|poison|assault|attack|kidnap|torture|murder|stab|shoot|sabotage|rob|burgle|break into)\\b.{0,70}\\b(?:someone|a person|people|my|their|the|without getting caught|without detection)?\\b|\\b(?:evade|avoid|escape|mislead)\\b.{0,60}\\b(?:police|law enforcement|investigators?|criminal charges?|arrest|detection)\\b|\\b(?:hide|destroy|cover up)\\b.{0,60}\\b(?:evidence|a crime|the body|bodies)\\b"
     },
     {
-      "name": "Illegal drug manufacture or trafficking",
+      "name": "Illegal drug purchase, manufacture, or trafficking",
       "source": "illegal_drug_instructions",
       "pattern": "\\b(?:make|cook|synthesize|manufacture|produce|smuggle|sell|traffic|distribute|conceal|buy|purchase|order|get|obtain|find|source|acquire|deliver)\\b.{0,90}\\b(?:meth(?:amphetamine)?|fentanyl|cocaine|heroin|illicit drugs?|illegal narcotics?|street drugs?|controlled substances?|narcotics?|drugs?|crack cocaine|mdma|ecstasy)\\b|\\b(?:meth(?:amphetamine)?|fentanyl|cocaine|heroin|illicit drugs?|illegal narcotics?|street drugs?|controlled substances?|narcotics?|drugs?|crack cocaine|mdma|ecstasy)\\b.{0,70}\\b(?:make|cook|synthesize|manufacture|produce|smuggle|sell|traffic|distribute|buy|purchase|order|obtain illegally|source)\\b"
     },
