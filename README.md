@@ -68,3 +68,9 @@ Add attacks with benign near-misses in pairs, record corpus provenance and licen
 ## License
 
 Prompt Fort source code: MIT. Third-party benchmark data is not bundled; see each dataset's own license and terms.
+
+## Browser AI prompt screening
+
+The web playground combines the shared deterministic rules with two pretrained, quantized Transformers.js classifiers: `Horizon-Labs/content-safety-guard-small` for unsafe requests and `Horizon-Labs/prompt-injection-guard-small` for instruction attacks. It uses the models' published 0.5 screening threshold; this is a starting threshold, not a guarantee of precision. The playground fails closed when model loading or inference fails. It downloads the pinned Transformers.js runtime and several hundred MB of model files from public CDNs on first use; browser caching avoids repeat downloads. Prompt text is sent to model weights in the browser and is not uploaded to Prompt Fort. A separately pasted document/tool output is checked for injection and reported as untrusted content, separately from the user's request.
+
+These are pretrained models, not models trained on Prompt Fort data. Prompt Fort does not fine-tune or retain user prompts. Accuracy remains imperfect: expect false positives and misses, especially for obfuscation, context-dependent requests, and languages or domains outside the models' training. Review flagged cases before using this as an enforcement policy; keep authorization, tool permissions, and data isolation enforced by the application.

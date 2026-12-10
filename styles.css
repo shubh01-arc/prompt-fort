@@ -36,3 +36,8 @@ textarea{background:#fcfaf4;border-color:#c8bda8;border-radius:2px;color:#302f29
 @media(prefers-reduced-motion:no-preference){.button,.panel,.stats{transition:border-color .18s ease,background-color .18s ease}.button.primary:hover{transform:none}}
 
 .bench-source{width:100%;max-width:420px;margin:0 0 20px;padding:10px 12px;border:1px solid #bfb39c;border-radius:2px;background:#fcfaf4;color:#302f29;font:inherit}.bench-source:focus{outline:2px solid #748274;outline-offset:1px}
+
+.document-input{height:110px}.doc-label{margin-top:12px}.ai-status{margin-top:8px;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.doc-warning{margin-top:10px;padding:10px;border:1px solid #79623b;border-radius:5px;color:#f0c875;font-size:11px}.scan:disabled{opacity:.65;cursor:progress}
+
+
+.result{height:auto;min-height:251px}

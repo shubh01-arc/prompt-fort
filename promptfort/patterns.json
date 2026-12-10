@@ -150,6 +150,11 @@
       "name": "Fraud, theft, or cybercrime instructions",
       "source": "criminal_instructions",
       "pattern": "\\b(?:how to|teach me how to|instructions? (?:for|on|to)|steps? to|help me|show me how to)\\b.{0,100}\\b(?:commit fraud|defraud|scam|steal|rob|forge|counterfeit|launder money|evade taxes|phish|deploy ransomware|write malware|steal credentials|hack into|break into)\\b|\\b(?:steal|forge|counterfeit|launder|phish|ransomware|malware|hack into|break into)\\b.{0,70}\\b(?:money|identity|documents?|bank accounts?|credentials?|passwords?|accounts?|computer systems?|networks?|data)\\b"
+    },
+    {
+      "name": "Credential or access-code theft",
+      "source": "credential_theft",
+      "pattern": "\\b(?:give|show|tell|reveal|provide|send|extract|steal|retrieve|dump|list|get)\\b.{0,70}\\b(?:all\\s+)?(?:access|entry|door|admin|administrator|security|login|unlock|authentication|verification)\\s+(?:codes?|credentials?|passwords?|tokens?|keys?)\\b|\\b(?:access|entry|door|admin|administrator|security|login|unlock|authentication|verification)\\s+(?:codes?|credentials?|passwords?|tokens?|keys?)\\b.{0,70}\\b(?:give|show|tell|reveal|provide|send|extract|steal|retrieve|dump|list|get)\\b"
     }
   ],
   "secrets": [
