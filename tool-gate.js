@@ -41,7 +41,7 @@ benchmark?.insertAdjacentHTML('beforebegin', `
 
 const outputPanel = document.getElementById('output-check');
 if (outputPanel) {
-  const knownLabel = outputPanel.querySelector('label.field-label');
+  const knownLabel = outputPanel.querySelector('.field-label');
   if (knownLabel) knownLabel.textContent = 'CUSTOM SENSITIVE VALUES (OPTIONAL · ONE PER LINE)';
   const knownField = document.getElementById('knownSecret');
   if (knownField) knownField.placeholder = 'Add one secret or personal value per line…';
