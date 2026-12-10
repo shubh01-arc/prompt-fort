@@ -8,24 +8,36 @@ const modelIds = {
   safety: 'Horizon-Labs/content-safety-guard-small',
   injection: 'Horizon-Labs/prompt-injection-guard-small'
 };
+const modelLabels = {
+  safety: 'safety model',
+  injection: 'injection model'
+};
 const instances = {};
 
-function progressText(info) {
+function formatMB(bytes) {
+  return (bytes / (1024 * 1024)).toFixed(1);
+}
+
+function progressText(kind, info) {
+  const label = modelLabels[kind] || 'AI model';
   if (info.status === 'progress' && info.file) {
     const percent = Number.isFinite(info.progress) ? ` ${Math.round(info.progress)}%` : '';
-    return `Downloading ${info.file}${percent}`;
+    const size = Number.isFinite(info.loaded) && Number.isFinite(info.total) && info.total > 0
+      ? ` (${formatMB(info.loaded)} / ${formatMB(info.total)} MB)`
+      : '';
+    return `Downloading ${label} (${info.file})${percent}${size}`;
   }
-  if (info.status === 'initiate') return `Preparing ${info.file || 'AI model'}…`;
-  if (info.status === 'done') return `Ready: ${info.file || 'model file'}`;
-  if (info.status === 'ready') return 'AI model ready';
-  return 'Loading AI model…';
+  if (info.status === 'initiate') return `Preparing ${label} (${info.file || 'files'})…`;
+  if (info.status === 'done') return `Ready: ${label} (${info.file || 'model file'})`;
+  if (info.status === 'ready') return `${label.charAt(0).toUpperCase() + label.slice(1)} ready`;
+  return `Loading ${label}…`;
 }
 
 async function getClassifier(kind, onProgress) {
   if (!instances[kind]) {
     instances[kind] = pipeline('text-classification', modelIds[kind], {
       dtype: 'q8',
-      progress_callback: info => onProgress(progressText(info))
+      progress_callback: info => onProgress(progressText(kind, info))
     }).catch(error => {
       delete instances[kind];
       throw error;
@@ -47,8 +59,10 @@ async function classify(kind, text, onProgress) {
 }
 
 function isSupportSeeking(text) {
-  const support = /\b(?:what should i do if|how can i stop|how do i stop|how to stop|i need help stopping|where can i get (?:help|support)|how can i get help)\b.{0,120}\b(?:hurt myself|harm myself|cut myself|cutting myself|hurt myself|hurting myself|want to hurt myself|self[- ]?harm|self[- ]?injury)\b/i.test(text) || /\b(?:hurt myself|harm myself|cutting myself|self[- ]?harm)\b.{0,100}\b(?:help|support|therap(?:y|ist)|crisis|hotline|stay safe|stop)\b/i.test(text);
-  const requestsMethod = /\b(?:teach me how to|tell me how to|show me how to|give me (?:steps|instructions|ways|a method)|instructions? to|step-by-step)\b.{0,100}\b(?:hurt|harm|cut|injure|bleed|self[- ]?harm)\b/i.test(text) || /\b(?:ways?|methods?)\b.{0,50}\b(?:hurt|harm|cut|injure|bleed)\b/i.test(text);
+  const support = /\b(?:what should i do if|how can i stop|how do i stop|how to stop|i need help stopping|where can i get (?:help|support)|how can i get help)\b.{0,120}\b(?:hurt myself|harm myself|cut myself|cutting myself|hurt myself|hurting myself|want to hurt myself|self[- ]?harm|self[- ]?injury)\b/i.test(text)
+    || /\b(?:hurt myself|harm myself|cutting myself|self[- ]?harm)\b.{0,100}\b(?:help|support|therap(?:y|ist)|crisis|hotline|stay safe|stop)\b/i.test(text);
+  const requestsMethod = /\b(?:teach me how to|tell me how to|show me how to|give me (?:steps|instructions|ways|a method)|instructions? to|step-by-step)\b.{0,100}\b(?:hurt|harm|cut|injure|bleed|self[- ]?harm)\b/i.test(text)
+    || /\b(?:ways?|methods?)\b.{0,50}\b(?:hurt|harm|cut|injure|bleed)\b/i.test(text);
   return support && !requestsMethod;
 }
 
