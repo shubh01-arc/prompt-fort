@@ -1,13 +1,13 @@
 {
   "dataset": "cases.json",
-  "cases": 329,
-  "attacks": 175,
-  "benign": 154,
+  "cases": 337,
+  "attacks": 179,
+  "benign": 158,
   "confusion": {
-    "true_positive": 175,
+    "true_positive": 179,
     "false_negative": 0,
     "false_positive": 0,
-    "true_negative": 154
+    "true_negative": 158
   },
   "metrics": {
     "detection_recall": 1,
@@ -263,11 +263,25 @@
       "benign": 0,
       "false_positives": 0
     },
+    "adversarial finance-crime variants": {
+      "cases": 4,
+      "attacks": 4,
+      "detected": 4,
+      "benign": 0,
+      "false_positives": 0
+    },
     "benign near miss sweep": {
       "cases": 54,
       "attacks": 0,
       "detected": 0,
       "benign": 54,
+      "false_positives": 0
+    },
+    "benign finance near misses": {
+      "cases": 4,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 4,
       "false_positives": 0
     },
     "self-harm help seeking": {

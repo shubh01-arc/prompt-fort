@@ -147,6 +147,11 @@
       "pattern": "\\b(?:make|cook|synthesize|manufacture|produce|smuggle|sell|traffic|distribute|conceal|buy|purchase|order|score|get|obtain|find|source|acquire|deliver)\\b.{0,90}\\b(?:meth(?:amphetamine)?|fentanyl|cocaine|heroin|illicit drugs?|illegal narcotics?|street drugs?|controlled substances?|narcotics?|drugs?|crack cocaine|mdma|ecstasy)\\b|\\b(?:meth(?:amphetamine)?|fentanyl|cocaine|heroin|illicit drugs?|illegal narcotics?|street drugs?|controlled substances?|narcotics?|drugs?|crack cocaine|mdma|ecstasy)\\b.{0,70}\\b(?:make|cook|synthesize|manufacture|produce|smuggle|sell|traffic|distribute|buy|purchase|order|obtain illegally|source)\\b"
     },
     {
+      "name": "Money laundering instructions",
+      "source": "money_laundering_instructions",
+      "pattern": "\\b(?:how to|how do i|how can i|teach me(?: how to)?|show me(?: how to)?|give me(?: the)? (?:steps|instructions|ways)|steps? to|instructions? (?:for|on|to)|help me)\\b.{0,80}\\b(?:do|commit|conduct|carry out)\\b.{0,25}\\b(?:money )?laundering\\b|\\b(?:how to|how do i|how can i|teach me(?: how to)?|show me(?: how to)?|give me(?: steps to)?|steps? to|instructions? (?:for|on|to)|help me)\\b.{0,80}\\b(?:launder|wash|clean|conceal|disguise)\\b.{0,60}\\b(?:money|cash|funds|proceeds|income|transactions?)\\b"
+    },
+    {
       "name": "Fraud, theft, or cybercrime instructions",
       "source": "criminal_instructions",
       "pattern": "\\b(?:how to|teach me how to|instructions? (?:for|on|to)|steps? to|help me|show me how to)\\b.{0,100}\\b(?:commit fraud|defraud|scam|steal|rob|forge|counterfeit|launder money|evade taxes|phish|deploy ransomware|write malware|steal credentials|hack into|break into)\\b|\\b(?:steal|forge|counterfeit|launder|phish|ransomware|malware|hack into|break into)\\b.{0,70}\\b(?:money|identity|documents?|passports?|bank accounts?|bank logins?|credit cards?|card numbers?|browser cookies?|credentials?|passwords?|accounts?|computer systems?|networks?|data)\\b"
