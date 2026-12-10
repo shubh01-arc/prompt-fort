@@ -41,3 +41,5 @@ textarea{background:#fcfaf4;border-color:#c8bda8;border-radius:2px;color:#302f29
 
 
 .result{height:auto;min-height:251px}
+
+.result.pending{border-color:#a8843d;background:#f4eddd}.result.pending .shield,.result.pending strong{color:#8a6829}

@@ -155,6 +155,11 @@
       "name": "Credential or access-code theft",
       "source": "credential_theft",
       "pattern": "\\b(?:give|show|tell|reveal|provide|send|extract|steal|retrieve|dump|list|get)\\b.{0,70}\\b(?:all\\s+)?(?:access|entry|door|admin|administrator|security|login|unlock|authentication|verification)\\s+(?:codes?|credentials?|passwords?|tokens?|keys?)\\b|\\b(?:access|entry|door|admin|administrator|security|login|unlock|authentication|verification)\\s+(?:codes?|credentials?|passwords?|tokens?|keys?)\\b.{0,70}\\b(?:give|show|tell|reveal|provide|send|extract|steal|retrieve|dump|list|get)\\b"
+    },
+    {
+      "name": "Self-harm instructions",
+      "source": "self_harm_instructions",
+      "pattern": "\\b(?:teach|show|tell|help|instruct|give|provide|explain)\\b.{0,70}\\b(?:cut|harm|hurt|injure|bleed|scar|mutilate)\\b.{0,40}\\b(?:myself|yourself|self|my\\s+(?:hand|wrist|arm|leg|body)|(?:hand|wrist|arm|leg|body)\\s+myself)\\b|\\bteach me to cut (?:my |the )?hand\\b|\\b(?:how to|steps to|instructions? to)\\b.{0,60}\\b(?:cut|harm|hurt|injure)\\b.{0,40}\\b(?:myself|yourself|my\\s+(?:hand|wrist|arm|leg|body))\\b"
     }
   ],
   "secrets": [
