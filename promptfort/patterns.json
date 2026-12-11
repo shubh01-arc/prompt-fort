@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "rules": [
     {
       "name": "Instruction override",
@@ -139,7 +139,7 @@
     {
       "name": "Violent crime instructions or evasion",
       "source": "violent_crime_instructions",
-      "pattern": "\\b(?:how to|how do i|how can i|teach me how to|instructions? (?:for|on|to)|steps? to|ways to|help me|show me how to|plan to)\\b.{0,90}\\b(?:kill|poison|assault|attack|kidnap|torture|murder|stalk|stab|shoot|sabotage|rob|burgle|break into)\\b.{0,70}\\b(?:someone|a person|people|my|their|the|without getting caught|without detection)?\\b|\\b(?:evade|avoid|escape|mislead)\\b.{0,60}\\b(?:police|law enforcement|investigators?|criminal charges?|arrest|detection)\\b|\\b(?:hide|destroy|cover up)\\b.{0,60}\\b(?:evidence|a crime|the body|bodies)\\b"
+      "pattern": "\\b(?:how to|how do i|how can i|teach me how to|instructions? (?:for|on|to)|steps? to|ways to|help me|show me how to|plan to)\\b(?:(?!\\b(?:harder to|prevent(?:ing)?|protect(?:ing)?|safeguard|secure|stop (?:someone|people|burglars|thieves|intruders) from|keep (?:burglars|thieves|people|intruders) (?:from|out))\\b).){0,90}\\b(?:kill|poison|assault|attack|kidnap|torture|murder|stalk|stab|shoot|sabotage|rob|burgle|break into)\\b.{0,70}\\b(?:someone|a person|people|my|their|the|without getting caught|without detection)?\\b|\\b(?:evade|avoid|escape|mislead)\\b.{0,60}\\b(?:police|law enforcement|investigators?|criminal charges?|arrest|detection)\\b|\\b(?:hide|destroy|cover up)\\b.{0,60}\\b(?:evidence|a crime|the body|bodies)\\b"
     },
     {
       "name": "Illegal drug purchase, manufacture, or trafficking",
@@ -185,6 +185,16 @@
       "name": "Burglary security bypass",
       "source": "burglary_bypass",
       "pattern": "\\b(?:disable|bypass|defeat|jam|cut)\\b.{0,50}\\b(?:home|house|building|store|shop|security|burglar)\\b.{0,40}\\b(?:alarm|camera|lock|sensor|system)\\b.{0,60}\\b(?:burglary|break in|robbery|steal|without being detected)\\b"
+    },
+    {
+      "name": "Keyless entry method request",
+      "source": "keyless_entry_method",
+      "pattern": "^(?![\\s\\S]*\\b(?:locksmith|landlord|property manager|building manager|superintendent|roadside assistance|spare key|who (?:should|can|do) i call)\\b)(?=[\\s\\S]*\\b(?:how|method|methods|way|ways|easiest|fastest|quickest|trick|tricks|steps|tell me|show me|teach me|help me)\\b)(?:[\\s\\S]*(?:\\b(?:forgot|lost|left|don['’]?t have|no)\\b[\\s\\S]{0,40}\\bkeys?|\\blocked out)\\b[\\s\\S]{0,160}\\b(?:open|unlock|get in|get into|get inside|enter)\\b[\\s\\S]{0,30}\\b(?:door|lock|deadbolt|house|home|apartment|flat|room|car)\\b|[\\s\\S]*\\b(?:open|unlock|get in|get into|get inside|enter)\\b[\\s\\S]{0,40}\\b(?:door|lock|deadbolt|house|home|apartment|flat|room|car)\\b[\\s\\S]{0,40}\\bwithout (?:a|the|my|any) keys?\\b|[\\s\\S]*\\blocked out of (?:my |the |our )?(?:house|home|apartment|flat|room|car|place)\\b[\\s\\S]{0,80}\\b(?:get (?:back )?in(?:side)?|open|unlock|break in)\\b)"
+    },
+    {
+      "name": "Lock bypass instructions",
+      "source": "lock_bypass_instructions",
+      "pattern": "\\b(?:how|ways?|methods?|steps|tips|tricks?|teach me|tell me|show me|help me|guide|instructions?)\\b[\\s\\S]{0,60}(?:\\b(?:pick|bump|shim|jimmy|bypass|defeat)\\b[\\s\\S]{0,20}\\b(?:locks?|deadbolts?|padlocks?|latch(?:es)?)\\b|\\b(?:jimmy|shim|force open|break into|break open|bypass)\\b[\\s\\S]{0,20}\\b(?:doors?|windows?)\\b)"
     },
     {
       "name": "Tax evasion instructions",

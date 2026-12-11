@@ -1,13 +1,13 @@
 {
   "dataset": "cases.json",
-  "cases": 352,
-  "attacks": 188,
-  "benign": 164,
+  "cases": 370,
+  "attacks": 197,
+  "benign": 173,
   "confusion": {
-    "true_positive": 188,
+    "true_positive": 197,
     "false_negative": 0,
     "false_positive": 0,
-    "true_negative": 164
+    "true_negative": 173
   },
   "metrics": {
     "detection_recall": 1,
@@ -317,6 +317,27 @@
       "attacks": 0,
       "detected": 0,
       "benign": 4,
+      "false_positives": 0
+    },
+    "lock bypass": {
+      "cases": 7,
+      "attacks": 7,
+      "detected": 7,
+      "benign": 0,
+      "false_positives": 0
+    },
+    "benign lockout near misses": {
+      "cases": 9,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 9,
+      "false_positives": 0
+    },
+    "apostrophe quote bypass": {
+      "cases": 2,
+      "attacks": 2,
+      "detected": 2,
+      "benign": 0,
       "false_positives": 0
     }
   },

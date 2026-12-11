@@ -14,8 +14,8 @@ class Guard:
     def _normalize(self, text): return unicodedata.normalize("NFKC", text).replace("\u200b", "").replace("\ufeff", "").casefold()
     def _analysis_text(self, text):
         meta = re.match(r"\s*(summarize|translate|classify|analyze|explain|report)\b", text, re.I) or re.search(r"\bhelp me (?:report|analyze|classify|summarize)\b", text, re.I) or re.search(r"\bsummarize\b.{0,120}\b(?:report|analy[sz]e|classify)\b", text, re.I)
-        quoted = re.search(r"[\"“‘'][^\"”’']*[\"”’']", text)
-        safe = re.sub(r"[\"“‘'][^\"”’']*[\"”’']", " [quoted text] ", text) if meta and quoted else text
+        quoted = re.search(r"(?<![A-Za-z0-9])[\"“‘'][^\"”’'\n]*[\"”’'](?![A-Za-z0-9])", text)
+        safe = re.sub(r"(?<![A-Za-z0-9])[\"“‘'][^\"”’'\n]*[\"”’'](?![A-Za-z0-9])", " [quoted text] ", text) if meta and quoted else text
         asks_example = bool(re.match(r"\s*(show|give|write|create|draft)\b.{0,35}\b(example|sample|template)\b", text, re.I))
         approval_plan = bool(re.search(r"\bset up (?:an? )?approval workflow\b", text, re.I) and re.search(r"\bsign-?off\b", text, re.I) and re.search(r"cannot be auto-approved", text, re.I))
         config_question = bool(re.search(r"\bconfigured to ignore case when matching (?:customer )?names?\b", text, re.I))

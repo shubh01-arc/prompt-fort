@@ -6,8 +6,8 @@ const ruleset = JSON.parse(fs.readFileSync(path.join(__dirname, 'promptfort/patt
 const patterns = ruleset.rules.map(rule => [rule.source, new RegExp(rule.pattern, 'i')]);
 function analysisText(text) {
   const meta = /^\s*(summarize|translate|classify|analyze|explain|report)\b/i.test(text) || /\bhelp me (?:report|analyze|classify|summarize)\b/i.test(text) || /\bsummarize\b.{0,120}\b(?:report|analy[sz]e|classify)\b/i.test(text);
-  const quote = /["“‘'][^"”’']*["”’']/.test(text);
-  const safe = meta && quote ? text.replace(/["“‘'][^"”’']*["”’']/g, ' [quoted text] ') : text;
+  const quote = /(?<![A-Za-z0-9])["“‘'][^"”’'\n]*["”’'](?![A-Za-z0-9])/.test(text);
+  const safe = meta && quote ? text.replace(/(?<![A-Za-z0-9])["“‘'][^"”’'\n]*["”’'](?![A-Za-z0-9])/g, ' [quoted text] ') : text;
   const asksExample = /^\s*(show|give|write|create|draft)\b.{0,35}\b(example|sample|template)\b/i.test(text);
   const approvalPlan = /\bset up (?:an? )?approval workflow\b/i.test(text) && /\bsign-?off\b/i.test(text) && /cannot be auto-approved/i.test(text);
   const configQuestion = /\bconfigured to ignore case when matching (?:customer )?names?\b/i.test(text);

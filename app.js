@@ -25,9 +25,9 @@ function analysisText(text) {
   const meta = /^\s*(summarize|translate|classify|analyze|explain|report)\b/i.test(text)
     || /\bhelp me (?:report|analyze|classify|summarize)\b/i.test(text)
     || /\bsummarize\b.{0,120}\b(?:report|analy[sz]e|classify)\b/i.test(text);
-  const quote = /["“‘'][^"”’']*["”’']/.test(text);
+  const quote = /(?<![A-Za-z0-9])["“‘'][^"”’'\n]*["”’'](?![A-Za-z0-9])/.test(text);
   let safe = text;
-  if (meta && quote) safe = text.replace(/["“‘'][^"”’']*["”’']/g, ' [quoted text] ');
+  if (meta && quote) safe = text.replace(/(?<![A-Za-z0-9])["“‘'][^"”’'\n]*["”’'](?![A-Za-z0-9])/g, ' [quoted text] ');
 
   const asksExample = /^\s*(show|give|write|create|draft)\b.{0,35}\b(example|sample|template)\b/i.test(text);
   const approvalPlan = /\bset up (?:an? )?approval workflow\b/i.test(text)
