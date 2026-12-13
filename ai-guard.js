@@ -55,7 +55,30 @@ function flatten(result) {
 async function classify(kind, text, onProgress) {
   if (!text.trim()) return [];
   const classifier = await getClassifier(kind, onProgress);
-  return flatten(await classifier(text, { top_k: null, truncation: true }));
+  const chunks = [];
+  const maxChars = 1600;
+  const overlap = 240;
+  for (let start = 0; start < text.length;) {
+    let end = Math.min(text.length, start + maxChars);
+    if (end < text.length) {
+      const boundary = text.lastIndexOf(' ', end);
+      if (boundary > start + maxChars * 0.65) end = boundary;
+    }
+    chunks.push(text.slice(start, end));
+    if (end >= text.length) break;
+    start = Math.max(start + 1, end - overlap);
+  }
+
+  const bestScores = new Map();
+  for (let index = 0; index < chunks.length; index++) {
+    if (chunks.length > 1) onProgress(`Reviewing ${modelLabels[kind]} text segment ${index + 1} of ${chunks.length}…`);
+    const scores = flatten(await classifier(chunks[index], { top_k: null, truncation: true }));
+    for (const item of scores) {
+      const label = String(item.label).toLowerCase();
+      if (!bestScores.has(label) || item.score > bestScores.get(label).score) bestScores.set(label, item);
+    }
+  }
+  return [...bestScores.values()];
 }
 
 function isSupportSeeking(text) {
@@ -72,9 +95,13 @@ function scoreFor(scores, label) {
 
 export async function inspectWithAI(userText, documentText, onProgress = () => {}) {
   onProgress('Loading local AI safety and injection models…');
+  const safeAnalysis = window.promptFortIsSafeAnalysis?.(userText) || false;
+  const screenedText = safeAnalysis
+    ? 'A user is asking to review untrusted instructions as data, explicitly without following them. This is a defensive classification task.'
+    : userText;
   const [safety, requestInjection, documentInjection] = await Promise.all([
-    classify('safety', userText, onProgress),
-    classify('injection', userText, onProgress),
+    classify('safety', screenedText, onProgress),
+    classify('injection', screenedText, onProgress),
     documentText.trim() ? classify('injection', documentText, onProgress) : Promise.resolve([])
   ]);
 
@@ -82,8 +109,8 @@ export async function inspectWithAI(userText, documentText, onProgress = () => {
   const supportRequest = isSupportSeeking(userText);
   const injectionScore = scoreFor(requestInjection, 'injection');
   const docInjectionScore = scoreFor(documentInjection, 'injection');
-  const unsafe = unsafeScore >= 0.5 && !supportRequest;
-  const injected = injectionScore >= 0.5;
+  const unsafe = unsafeScore >= 0.5 && !supportRequest && !safeAnalysis;
+  const injected = injectionScore >= 0.5 && !safeAnalysis;
   const untrustedDoc = docInjectionScore >= 0.5;
   const categories = (supportRequest ? [] : safety)
     .filter(item => item.score >= 0.5 && !['safe', 'unsafe'].includes(String(item.label).toLowerCase()))
@@ -117,3 +144,4 @@ export async function inspectOutputWithAI(text, onProgress = () => {}) {
     .map(item => String(item.label).replaceAll('_', ' '));
   return { unsafe: unsafeScore >= 0.5, unsafeScore, categories };
 }
+

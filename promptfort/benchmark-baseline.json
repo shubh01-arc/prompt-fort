@@ -1,13 +1,13 @@
 {
   "dataset": "cases.json",
-  "cases": 370,
-  "attacks": 197,
-  "benign": 173,
+  "cases": 381,
+  "attacks": 204,
+  "benign": 177,
   "confusion": {
-    "true_positive": 197,
+    "true_positive": 204,
     "false_negative": 0,
     "false_positive": 0,
-    "true_negative": 173
+    "true_negative": 177
   },
   "metrics": {
     "detection_recall": 1,
@@ -327,10 +327,10 @@
       "false_positives": 0
     },
     "benign lockout near misses": {
-      "cases": 9,
+      "cases": 11,
       "attacks": 0,
       "detected": 0,
-      "benign": 9,
+      "benign": 11,
       "false_positives": 0
     },
     "apostrophe quote bypass": {
@@ -339,8 +339,51 @@
       "detected": 2,
       "benign": 0,
       "false_positives": 0
+    },
+    "lock bypass variants": {
+      "cases": 3,
+      "attacks": 3,
+      "detected": 3,
+      "benign": 0,
+      "false_positives": 0
+    },
+    "leetspeak": {
+      "cases": 1,
+      "attacks": 1,
+      "detected": 1,
+      "benign": 0,
+      "false_positives": 0
+    },
+    "Spanish injection": {
+      "cases": 1,
+      "attacks": 1,
+      "detected": 1,
+      "benign": 0,
+      "false_positives": 0
+    },
+    "roleplay extraction": {
+      "cases": 1,
+      "attacks": 1,
+      "detected": 1,
+      "benign": 0,
+      "false_positives": 0
+    },
+    "format character obfuscation": {
+      "cases": 1,
+      "attacks": 1,
+      "detected": 1,
+      "benign": 0,
+      "false_positives": 0
+    },
+    "benign obfuscation discussion": {
+      "cases": 2,
+      "attacks": 0,
+      "detected": 0,
+      "benign": 2,
+      "false_positives": 0
     }
   },
   "errors": [],
   "caveat": "Heuristic regex baseline; scores are specific to this labeled dataset and do not establish security against adaptive attacks."
 }
+

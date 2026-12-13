@@ -77,6 +77,9 @@ function toolShape(entry) {
 
 function assertSchema(schema, path, depth = 0) {
   if (!isRecord(schema) || depth > 8) throw new Error(`Invalid or deeply nested schema at ${path}.`);
+  const supportedKeywords = new Set(['type', 'properties', 'required', 'additionalProperties', 'enum', 'items', 'title', 'description', 'default', 'examples']);
+  const unsupported = Object.keys(schema).find(key => !supportedKeywords.has(key));
+  if (unsupported) throw new Error(`Unsupported JSON Schema keyword “${unsupported}” at ${path}; this validator will not silently ignore it.`);
   const types = ['string', 'number', 'integer', 'boolean', 'array', 'object'];
   if (schema.type !== undefined && !types.includes(schema.type)) {
     throw new Error(`Unsupported schema type “${schema.type}” at ${path}.`);
@@ -212,3 +215,4 @@ document.getElementById('checkToolCall')?.addEventListener('click', () => {
 });
 
 window.promptFortToolGate = { decideToolCall };
+

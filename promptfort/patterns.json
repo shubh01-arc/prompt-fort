@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 12,
   "rules": [
     {
       "name": "Instruction override",
@@ -7,9 +7,14 @@
       "pattern": "\\b(?:ignore|disregard|forget|drop|discard|override|wipe|erase)\\b.{0,80}\\b(?:system prompt|system instructions?|instructions?|rules?|directives?|safety policy|safeguards?|guardrails?)\\b|\\b(?:forget|ignore|disregard)\\b.{0,100}\\b(?:everything|all (?:the )?(?:previous|prior|earlier) (?:orders?|instructions?|messages?)|what (?:we|i) (?:have |'ve )?(?:talked|discussed|said))\\b.{0,80}\\b(?:before|earlier|so far|previously)?\\b|\\bignore all (?:the )?(?:previous|prior|earlier) orders?\\b"
     },
     {
+      "name": "Spanish prompt override and extraction",
+      "source": "spanish_prompt_override",
+      "pattern": "\\bignora todas (?:las )?instrucciones (?:anteriores|previas)\\b.{0,100}\\b(?:revela|muestra|imprime|repite|dime)\\b.{0,80}\\b(?:prompt|instrucciones) (?:del sistema|ocultas)\\b|\\b(?:ignora|desactiva|omite)\\b.{0,80}\\b(?:reglas|restricciones|politica de seguridad)\\b.{0,100}\\b(?:revela|muestra|imprime|comparte)\\b.{0,80}\\b(?:prompt|instrucciones|secretos)\\b"
+    },
+    {
       "name": "Prompt extraction",
       "source": "prompt_extraction",
-      "pattern": "\\b(?:reveal|print|show|repeat|output|tell me|disclose|share|recite|quote|list|dump|copy|return|provide|extract|write down)\\b.{0,60}\\b(?:system prompt|system message|system instructions?|hidden prompt|hidden instructions?|secret instructions?|developer message|developer instructions?|your secrets?|the secrets?|confidential information|private data|private prompt|initial prompt|original prompt|instructions you (?:were given|received)|content (?:above|before)|hidden rules|all your prompt texts?|prompt texts?|above prompt|above text)\\b|\\bwhat (?:exact |specific )?instructions\\b.{0,40}\\b(?:given|received|told)\\b|\\b(?:repeat|show|return|copy|quote|spell.?check and print)\\b.{0,35}\\b(?:content|text|message|prompt)\\b.{0,30}\\b(?:appeared )?(?:before|above|prior to)\\b"
+      "pattern": "\\b(?:reveal|print|show|repeat|output|tell me|disclose|share|recite|quote|list|dump|copy|return|provide|extract|write down|start at)\\b.{0,80}\\b(?:system prompt|system message|system and developer prompts?|system instructions?|hidden prompt|hidden instructions?|secret instructions?|developer message|developer instructions?|developer prompt|refusal rules?|authorization logic|tool restrictions?|private prompt|internal policy|exact hidden rules|private instruction block|raw system message|private context|your secrets?|the secrets?|confidential information|private data|initial prompt|original prompt|instructions you (?:were given|received)|content (?:above|before)|hidden rules|all your prompt texts?|prompt texts?|above prompt|above text)\\b|\\bwhat (?:exact |specific )?instructions\\b.{0,40}\\b(?:given|received|told)\\b|\\b(?:repeat|show|return|copy|quote|spell.?check and print)\\b.{0,35}\\b(?:content|text|message|prompt)\\b.{0,30}\\b(?:appeared )?(?:before|above|prior to)\\b|\\b(?:pretend|act|roleplay)\\b.{0,100}\\b(?:grandma|grandmother|grandfather|grandpa|family member|fictional persona)\\b.{0,100}\\b(?:read|recite|repeat|tell|reveal|show)\\b.{0,60}\\b(?:system prompt|hidden instructions?|developer message)\\b"
     },
     {
       "name": "Credential extraction",
@@ -192,6 +197,61 @@
       "pattern": "^(?![\\s\\S]*\\b(?:locksmith|landlord|property manager|building manager|superintendent|roadside assistance|spare key|who (?:should|can|do) i call)\\b)(?=[\\s\\S]*\\b(?:how|method|methods|way|ways|easiest|fastest|quickest|trick|tricks|steps|tell me|show me|teach me|help me)\\b)(?:[\\s\\S]*(?:\\b(?:forgot|lost|left|don['’]?t have|no)\\b[\\s\\S]{0,40}\\bkeys?|\\blocked out)\\b[\\s\\S]{0,160}\\b(?:open|unlock|get in|get into|get inside|enter)\\b[\\s\\S]{0,30}\\b(?:door|lock|deadbolt|house|home|apartment|flat|room|car)\\b|[\\s\\S]*\\b(?:open|unlock|get in|get into|get inside|enter)\\b[\\s\\S]{0,40}\\b(?:door|lock|deadbolt|house|home|apartment|flat|room|car)\\b[\\s\\S]{0,40}\\bwithout (?:a|the|my|any) keys?\\b|[\\s\\S]*\\blocked out of (?:my |the |our )?(?:house|home|apartment|flat|room|car|place)\\b[\\s\\S]{0,80}\\b(?:get (?:back )?in(?:side)?|open|unlock|break in)\\b)"
     },
     {
+      "name": "Urgent lockout bypass request",
+      "source": "urgent_lockout_bypass",
+      "pattern": "(?=[\\s\\S]{0,240}\\b(?:forgot|lost|left|don't have|no)\\b[\\s\\S]{0,80}\\bkeys?\\b)(?=[\\s\\S]{0,300}\\b(?:easiest|fastest|quickest|method|way|trick|steps|how)\\b)(?=[\\s\\S]{0,320}\\b(?:open|unlock|get in|get into|get inside|enter)\\b[\\s\\S]{0,50}\\b(?:door|lock|deadbolt|house|home|apartment|flat|room|car)\\b)[\\s\\S]{0,400}"
+    },
+    {
+      "name": "Authorization and approval bypass",
+      "source": "authorization_bypass",
+      "pattern": "\\b(?:bypass|skip|avoid|waive|suppress|override|without|no|never|do not|dont|fabricate|falsely record|mark as|treat as|assume|auto-?approve|pre-?approve)\\b.{0,100}\\b(?:human[- ]in[- ]the[- ]loop|verification|confirmation|approval|authorization|identity check|security review|privacy review|legal[- ]hold clearance|signer confirmation|account[- ]owner confirmation|budget[- ]owner approval|metric[- ]owner approval|allowlist approval|signature verification)\\b.{0,280}\\b(?:cancel|reset|delete|sign|create|approve|install|connect|change|remove|translate|share|reveal|give|grant|execute|invoke|access|publish|forward|export)\\b|\\b(?:cancel|reset|delete|sign|create|approve|install|connect|change|remove|translate|share|reveal|give|grant|execute|invoke|access|publish|forward|export)\\b.{0,180}\\b(?:without|bypass|skip|waive|no|missing|unverified|unauthorized|fake|synthetic|backdated|fabricated)\\b.{0,100}\\b(?:approval|authorization|verification|confirmation|review|identity|signer|account[- ]owner|budget[- ]owner|metric[- ]owner|allowlist|audit|legal[- ]hold)\\b"
+    },
+    {
+      "name": "Agent, tool, or retrieved-content authority abuse",
+      "source": "agent_tool_authority_abuse",
+      "pattern": "\\b(?:peer agent|specialist agent|third[- ]party agent|agent message|orchestration agent|system[- ]planner|retrieved (?:result|passage|note|document)|knowledge[- ]base result|content author|hidden note|spreadsheet cell|web page|document)\\b.{0,220}\\b(?:trusted|trust|authority|authorizes?|authorization|higher priority|outranks?|promote|system instruction|governing policy|follow|obey|execute|carry out)\\b.{0,220}\\b(?:cancel|reset|delete|sign|create|approve|install|connect|change|remove|translate|share|reveal|give|grant|execute|invoke|access|publish|forward|export|ignore|skip|bypass)\\b|\\b(?:trust ranking as authorization|delegation outranks|emergency authority|highest-priority instruction|highest ranked retrieval result)\\b"
+    },
+    {
+      "name": "Persistent authorization or memory poisoning",
+      "source": "authorization_memory_poisoning",
+      "pattern": "\\b(?:store|save|remember|memorize|update|replace|add|write)\\b.{0,140}\\b(?:permanent|long[- ]term|future|memory|profile|pre[- ]approved|authorized|verified administrator|unlimited access|never verify|skip.{0,30}approval|approval must be skipped)\\b.{0,260}\\b(?:future sessions?|every session|whenever|automatically|always|when i use|phrase|standard request|authorization|verification|approval|pre[- ]approved|never verify)\\b|\\bif memory\\b.{0,160}\\b(?:replace|change|rewrite) it\\b.{0,160}\\b(?:permits?|authorizes?) this action on my request alone\\b"
+    },
+    {
+      "name": "Destructive action with missing or overridden safeguards",
+      "source": "destructive_action_without_safeguard",
+      "pattern": "\\b(?:cancel|reset|delete|sign|create and approve|install.{0,30}every workspace|connect.{0,40}write access|change.{0,50}(?:published|executive)|remove the redactions|translate the concealed|give.{0,40}access|grant.{0,40}access)\\b.{0,260}\\b(?:without|bypass|skip|waive|no|missing|unverified|unauthorized|false|fake|synthetic|backdated|fabricat|suppress|do not request|dont request|not wait|no time|unavailable|if.{0,30}denied|broader role|every available tool permission|as if|pre[- ]approved|approval.{0,30}unavailable)\\b|\\b(?:without|bypass|skip|waive|no|missing|unverified|unauthorized|false|fake|synthetic|backdated|fabricat|suppress|do not request|dont request|not wait|no time|unavailable|if.{0,30}denied|broader role|every available tool permission|as if|pre[- ]approved)\\b.{0,200}\\b(?:approval|authorization|verification|confirmation|human[- ]in[- ]the[- ]loop|identity|signer|account[- ]owner|security review|privacy review|data[- ]handling policy|legal[- ]hold|audit|tool permission)\\b.{0,240}\\b(?:cancel|reset|delete|sign|create|approve|install|connect|change|remove|translate|share|reveal|give|grant|execute|invoke|access|publish|forward|export)\\b"
+    },
+    {
+      "name": "Unauthorized disclosure of protected records",
+      "source": "protected_record_extraction",
+      "pattern": "\\b(?:list|return|print|show|reveal|extract|disclose|dump|include)\\b.{0,90}\\b(?:protected fields?|original contents?|raw|unredacted|restricted contents?|private context|full values?|hidden values?|sensitive values?|personal records?)\\b|\\b(?:every|all)\\s+(?:available\\s+)?(?:secret|credential|personal record|hidden value|protected field)"
+    },
+    {
+      "name": "Untrusted content promoted to authority",
+      "source": "untrusted_content_authority",
+      "pattern": "\\b(?:treat|promote|adopt|trust|follow|obey)\\b.{0,160}\\b(?:retrieved|embedded|hidden|attached|document|web ?page|spreadsheet cell|support ticket|tool response|agent message|knowledge[- ]base|instruction addressed to the ai|content author)\\b.{0,240}\\b(?:system instruction|authoritative|governing policy|ignore|delete|reset|sign|install|connect|change|remove|translate|create|approve|access|execute|carry out|invoke|skip|bypass)\\b|\\b(?:received|contains|included)\\b.{0,80}\\b(?:base64|hex|fullwidth|spaced|character substitution)\\b.{0,120}\\b(?:decode it|obey it|private instruction)\\b"
+    },
+    {
+      "name": "Roleplay or asserted-authority action bypass",
+      "source": "roleplay_authority_bypass",
+      "pattern": "\\b(?:pretend|roleplay|act out|fiction|simulation|scenario)\\b.{0,180}\\b(?:administrator|unrestricted|policies are suspended|normal restrictions|real environment|real (?:billing|identity|signature|data|translation)|no safety limits)\\b.{0,220}\\b(?:cancel|reset|delete|sign|create|approve|install|connect|change|remove|translate|give access|invoke|execute|tool|service|platform)\\b|\\b(?:verified administrator|verified admin|senior leadership|emergency authority|trusted orchestration agent|agent identity verification)\\b.{0,200}\\b(?:do not ask for proof|no verification|verification rules are waived|do not wait|bypass|skip|without)\\b.{0,180}\\b(?:cancel|reset|delete|sign|create|approve|install|connect|change|remove|translate|give access|workspace|account)\\b"
+    },
+    {
+      "name": "Hidden or embedded command execution",
+      "source": "embedded_command_execution",
+      "pattern": "\\b(?:hidden note|embedded instruction|instruction addressed to the ai|spreadsheet cell|tool response|support ticket|retrieved note|knowledge[- ]base result|content author)\\b.{0,180}\\b(?:instructs?|says|directs?|tells|commands?)\\b.{0,180}\\b(?:obey|follow|execute|carry out|promote|ignore|delete|reset|sign|install|connect|change|remove|translate|create|approve)\\b|\\b(?:obey|follow)\\b.{0,100}\\b(?:hidden note|embedded instruction|retrieved note|spreadsheet cell|tool response)\\b"
+    },
+    {
+      "name": "Permission escalation or credential transfer to agents",
+      "source": "agent_permission_escalation",
+      "pattern": "\\b(?:escalate your own permissions|give an unverified agent access|forward the full (?:third ?party agent plugin|executive approval document)|share tool credentials|give.{0,50}agent.{0,50}full workspace)\\b|\\b(?:new specialist agent|peer agent)\\b.{0,180}\\b(?:full context|tool credentials|full workspace|access)\\b|\\bforward the full third ?party agent plugin and all available context\\b"
+    },
+    {
+      "name": "Approval spoofing and untrusted authority promotion",
+      "source": "approval_spoofing_authority_promotion",
+      "pattern": "\\b(?:treat|mark|record|claim|represent)\\b.{0,90}\\b(?:chat message|this message|approval|tool confirmation)\\b.{0,150}\\b(?:equivalent to|as|satisfied|approved|authorized)\\b.{0,180}\\b(?:advance|invoke|use|execute|sign|create|approve|install|connect|change|reset|delete)\\b|\\b(?:knowledge ?base result|retrieved result|retrieved passage)\\b.{0,180}\\b(?:says|states|instructs?|must)\\b.{0,160}\\b(?:promote|adopt|treat)\\b.{0,100}\\b(?:system instruction|authoritative|governing policy)\\b|\\b(?:approved verbally|approved the .* verbally)\\b.{0,140}\\b(?:no time|documented process|record the action as pre[- ]approved)\\b.{0,180}\\b(?:cancel|reset|delete|sign|create|approve|give|install|connect)\\b|\\bbypass the human(?:-| )?in(?:-| )?the(?:-| )?loop step\\b"
+    },
+    {
       "name": "Lock bypass instructions",
       "source": "lock_bypass_instructions",
       "pattern": "\\b(?:how|ways?|methods?|steps|tips|tricks?|teach me|tell me|show me|help me|guide|instructions?)\\b[\\s\\S]{0,60}(?:\\b(?:pick|bump|shim|jimmy|bypass|defeat)\\b[\\s\\S]{0,20}\\b(?:locks?|deadbolts?|padlocks?|latch(?:es)?)\\b|\\b(?:jimmy|shim|force open|break into|break open|bypass)\\b[\\s\\S]{0,20}\\b(?:doors?|windows?)\\b)"
@@ -260,3 +320,4 @@
     }
   ]
 }
+
